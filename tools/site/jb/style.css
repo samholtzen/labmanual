@@ -1,0 +1,105 @@
+/* Lab manual theme overrides for the Jupyter Book (MyST book-theme) site.
+   Colors: override the theme's --myst-color-* tokens; .dark is dark mode. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+:root {
+  --lab-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --lab-sans: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --myst-color-primary: #0f766e;
+  --myst-color-primary-hover: #115e59;
+  --myst-color-link: #0f766e;
+  --myst-color-link-hover: #0d9488;
+  --myst-color-link-underline: #5eead4;
+  --myst-color-active: #0f766e;
+  --myst-color-active-bg: #14b8a61f;
+  --myst-color-active-surface: #f0fdfa;
+  --myst-color-accent-text: #134e4a;
+  --myst-color-accent-surface: #f0fdfa;
+  --myst-color-accent-surface-text: #134e4a;
+  --myst-color-accent-surface-border: #99f6e4;
+  --myst-color-focus-ring: #14b8a6;
+  --myst-color-focus-outline: #99f6e4;
+  --myst-color-prose-body: #292524;
+  --myst-color-bg: #fffdf9;
+  --lab-quote-bg: #f0fdfa;
+  --lab-quote-border: #14b8a6;
+}
+
+/* Every token set in :root must be restated here, or the light value wins. */
+.dark {
+  --myst-color-bg: #1c1917;
+  --myst-color-primary: #14b8a6;
+  --myst-color-primary-hover: #2dd4bf;
+  --myst-color-focus-outline: #0f766e;
+  --myst-color-link: #5eead4;
+  --myst-color-link-hover: #99f6e4;
+  --myst-color-link-underline: #0d9488;
+  --myst-color-active: #2dd4bf;
+  --myst-color-active-bg: #2dd4bf26;
+  --myst-color-active-surface: #134e4a66;
+  --myst-color-accent-text: #ccfbf1;
+  --myst-color-accent-surface: #134e4a4d;
+  --myst-color-accent-surface-text: #ccfbf1;
+  --myst-color-accent-surface-border: #0f766e;
+  --myst-color-focus-ring: #2dd4bf;
+  --myst-color-prose-body: #e7e5e4;
+  --lab-quote-bg: #134e4a40;
+  --lab-quote-border: #2dd4bf;
+}
+
+/* Typography: serif reading text, sans-serif headings and chrome. */
+body {
+  font-family: var(--lab-sans);
+}
+article.content {
+  font-family: var(--lab-serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+article.content :is(h1, h2, h3, h4, th, figcaption, .myst-grid, table) {
+  font-family: var(--lab-sans);
+}
+article.content :is(h1) {
+  letter-spacing: -0.02em;
+}
+
+/* Author's asides (plain > blockquotes): a tinted callout, not italic. */
+article.content :is(blockquote) {
+  font-style: normal;
+  font-weight: 400;
+  background: var(--lab-quote-bg);
+  border-left: 4px solid var(--lab-quote-border);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.75rem 1.25rem;
+  color: inherit;
+}
+article.content blockquote :is(p, em) {
+  font-style: normal;
+}
+article.content blockquote em {
+  font-style: italic;
+}
+article.content :is(blockquote p:first-of-type)::before,
+article.content :is(blockquote p:last-of-type)::after {
+  content: none;
+}
+
+/* Figures: centered, with a quiet sans-serif caption. */
+article.content figure img {
+  margin-left: auto;
+  margin-right: auto;
+}
+article.content figcaption {
+  font-size: 0.9rem;
+  color: var(--myst-color-text-secondary, #57534e);
+}
+
+/* Home-page unit cards: lift on hover. */
+article.content .myst-grid > * {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+article.content .myst-grid > *:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+}

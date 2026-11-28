@@ -2,7 +2,7 @@
 
 Isolation and maintenance of mammalian cells *ex vivo* (in one form or another) has been around since the 19th century, but techniques that were used back then bear little resemblance to those we use today. Like bacterial cells, culturing mammalian cells requires temperature control, nutrients, and a growth substrate. Mammalian cells, though, require a finer touch and constant monitoring to ensure their survival.
 
-Mammalian cells in culture are divided into two broad categories: primary and immortal. Primary cells are those that are harvested from an organism and either are [**terminally differentiated**](/units/glossary.md#terminally-differentiated) (lack the ability to divide) or have a limited number of cell divisions before [**senescence**](/units/glossary.md#senescence). Juxtapose this with immortalized cell lines, which have the ability to divide (almost) infinitely, given the proper nutrients and conditions.
+Mammalian cells in culture are divided into two broad categories: primary and immortal. Primary cells are those that are harvested from an organism and either are {term}`terminally differentiated` (lack the ability to divide) or have a limited number of cell divisions before {term}`senescence`. Juxtapose this with immortalized cell lines, which have the ability to divide (almost) infinitely, given the proper nutrients and conditions.
 
 ## Henrietta Lacks
 

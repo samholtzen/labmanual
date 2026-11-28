@@ -1,10 +1,10 @@
 # Maintaining mammalian cells
 
-Once cells touch the plate, a timer starts. Because most cell lines proliferate following the logistic curves discussed in the section on [bacterial culture](/units/bacteria/culture.md), cells will deplete nutrients and get overcrowded over time. This requires a consistent schedule of moving cells from a higher density to a lower density. We call this process [**passaging**](/units/glossary.md#passaging) or [**splitting**](/units/glossary.md#splitting) (these terms are practically the same, semantically there is a slight difference).
+Once cells touch the plate, a timer starts. Because most cell lines proliferate following the logistic curves discussed in the section on [bacterial culture](/units/bacteria/culture.md), cells will deplete nutrients and get overcrowded over time. This requires a consistent schedule of moving cells from a higher density to a lower density. We call this process {term}`passaging` or {term}`splitting` (these terms are practically the same, semantically there is a slight difference).
 
 ## Passaging adherent cells
 
-Adherent cells, while they proliferate, lay down a complex network of glycoproteins called the [**extracellular matrix**](/units/glossary.md#extracellular-matrix). This matrix is composed of proteins, polysaccharides and metal cations (mostly calcium) that cooperate to form a sticky, robust layer on which cells will grow and move. In order to remove cells from their extracellular matrix and allow them to be split effectively, we must first detach cells from their matrix. To do this, we use [**trypsin**](/units/glossary.md#trypsin) (a mixture of proteases) and [**EDTA**](/units/glossary.md#edta) (a metal ion chelator).
+Adherent cells, while they proliferate, lay down a complex network of glycoproteins called the {term}`extracellular matrix`. This matrix is composed of proteins, polysaccharides and metal cations (mostly calcium) that cooperate to form a sticky, robust layer on which cells will grow and move. In order to remove cells from their extracellular matrix and allow them to be split effectively, we must first detach cells from their matrix. To do this, we use {term}`trypsin` (a mixture of proteases) and {term}`EDTA` (a metal ion chelator).
 
 Trypsin is a complex mixture of proteases that are derived from porcine pancreases. They are natural digestive enzymes that break down the peptide bonds in proteins. These proteins are then dissolved into the solution and the cells are allowed to detach from the plate. That said, cells are sticky and have proteins that interact via intermolecular bonds mediated by calcium. Even if we just treated the cells with trypsin, the cells will still clump together due to intercellular interactions mediated by these calcium-dependent proteins. This is why we add EDTA, which binds to calcium and strip it from the calcium dependent proteins. The cells lose the ability to clump, leaving us with a single-cell suspension.
 
@@ -32,7 +32,7 @@ A typical workflow for splitting cells is as follows:
 
 6. **Seed new cells in a fresh plate**
 
-    We plate a subset of our harvested cells in a new plate along with fresh media in a process called [**seeding**](/units/glossary.md#seeding). Seeding density varies widely with cell type. Some cells prefer growing with a lot of neighbors, some proliferate at a lower density.
+    We plate a subset of our harvested cells in a new plate along with fresh media in a process called {term}`seeding`. Seeding density varies widely with cell type. Some cells prefer growing with a lot of neighbors, some proliferate at a lower density.
 
 When working with an established cell line, there are very often protocols in place that standardize the practice of cell maintenance. If you are working with a new cell line that requires more intensive methods development, there are several knobs to turn here to optimize the maintenance of your cell line:
 

@@ -1,0 +1,4 @@
+# Pinned tooling for the Jupyter Book 2 site (see myst.yml at the repo root).
+# Also needs Node.js (a current LTS release); Jupyter Book offers to install
+# it if none is found.
+jupyter-book==2.2.0

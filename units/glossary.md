@@ -2,174 +2,268 @@
 
 ## A
 
-### Adherent
+:::{glossary}
+Adherent
+: Cells that grow attached to a plate. See its antonym **suspension**.
 
-Cells that grow attached to a plate. See its antonym **suspension**.
+Amino acids
+: A chemical compound containing an amino group and a carboxylic acid group bound to the same carbon atom (the alpha carbon). They serve as the building blocks of proteins, and are also used as intermediates for other branches of metabolism.
 
-### Amino acids
+Annealing
+: The process by which base pairs undergo hydrogen bonding with their reverse complement. In the context of PCR, the annealing step happens after denaturation and allows primers to bind to their recognition sequence.
 
-A chemical compound containing an amino group and a carboxylic acid group bound to the same carbon atom (the alpha carbon). They serve as the building blocks of proteins, and are also used as intermediates for other branches of metabolism.
+Antibiotic resistance
+: —
 
-### Annealing
+Aseptic technique
+: —
 
-The process by which base pairs undergo hydrogen bonding with their reverse complement. In the context of PCR, the annealing step happens after denaturation and allows primers to bind to their recognition sequence.
-
-### Antibiotic resistance
-
-
-
-### Aseptic technique
-
-### Autoclave
+Autoclave
+: —
+:::
 
 ## B
 
-### Backbone
+:::{glossary}
+Backbone
+: —
 
-### Bicarbonate buffering system
+Bicarbonate buffering system
+: —
 
-### Buffer
+Buffer
+: —
 
-### Bunsen burner
+Bunsen burner
+: —
+:::
 
 ## C
 
-### Chemically defined
+:::{glossary}
+Chemically defined
+: —
 
-### Chemically undefined
+Chemically undefined
+: —
 
-### Clone
+Clone
+: —
 
-### Competent
+Competent
+: —
 
-### Complete media
+Complete media
+: —
 
-### Consensus
+Consensus
+: —
 
-### Contact inhibition
+Contact inhibition
+: —
+:::
 
 ## D
 
-### Death phase
+:::{glossary}
+Death phase
+: —
 
-### DH5α
+DH5α
+: —
 
-### Disinfectant
+Disinfectant
+: —
+:::
 
 ## E
 
-### EDTA
+:::{glossary}
+EDTA
+: —
 
-### Extracellular matrix
+Extracellular matrix
+: —
+:::
 
 ## F
 
-### F-pilus
+:::{glossary}
+F-pilus
+: —
 
-### Facultative anaerobe
+Facultative anaerobe
+: —
+:::
 
 ## G
 
-### Glucose
+:::{glossary}
+Glucose
+: —
 
-### Good's buffers
+Good's buffers
+: —
 
-### Gram negative
+Gram negative
+: —
+:::
 
 ## H
 
-### Heat shock
+:::{glossary}
+Heat shock
+: —
 
-### Horizontal gene transfer
+Horizontal gene transfer
+: —
+:::
 
 ## I
 
-### Inorganic salts
+:::{glossary}
+Inorganic salts
+: —
+:::
 
 ## K
 
-### K-12
+:::{glossary}
+K-12
+: —
+:::
 
 ## L
 
-### Lag phase
+:::{glossary}
+Lag phase
+: —
 
-### Laminar flow hood
+Laminar flow hood
+: —
 
-### Log phase
+Log phase
+: —
 
-### Logarithm
+Logarithm
+: —
 
-### λ-phage
+λ-phage
+: —
+:::
 
 ## M
 
-### Master mix
+:::{glossary}
+Master mix
+: —
 
-### Monoculture
+Monoculture
+: —
 
-### Multiple cloning site (MCS)
+Multiple cloning site (MCS)
+: —
+:::
 
 ## N
 
-### Nonspecific
+:::{glossary}
+Nonspecific
+: —
 
-### Nuclease
+Nuclease
+: —
+:::
 
 ## O
 
-### Oligonucleotide
+:::{glossary}
+Oligonucleotide
+: —
 
-### Origin of replication
+Origin of replication
+: —
+:::
 
 ## P
 
-### Parent plasmid
+:::{glossary}
+Parent plasmid
+: —
 
-### Passaging
+Passaging
+: —
 
-### pH indicator
+pH indicator
+: —
 
-### Phosphodiester
+Phosphodiester
+: —
 
-### Poly-adenylation
+Poly-adenylation
+: —
 
-### Promoter
+Promoter
+: —
+:::
 
 ## R
 
-### Restriction/ligation
+:::{glossary}
+Restriction/ligation
+: —
+:::
 
 ## S
 
-### Seeding
+:::{glossary}
+Seeding
+: —
 
-### Selection marker
+Selection marker
+: —
 
-### Senescence
+Senescence
+: —
 
-### Splitting
+Splitting
+: —
 
-### Star activity
+Star activity
+: —
 
-### Stationary phase
+Stationary phase
+: —
 
-### Sterilization
+Sterilization
+: —
 
-### Suspension
+Suspension
+: —
+:::
 
 ## T
 
-### Terminally differentiated
+:::{glossary}
+Terminally differentiated
+: —
 
-### Terminator
+Terminator
+: —
 
-### Transformation
+Transformation
+: —
 
-### Trypsin
+Trypsin
+: —
+:::
 
 ## V
 
-### Vector
+:::{glossary}
+Vector
+: —
 
-### Vitamins
+Vitamins
+: —
+:::
