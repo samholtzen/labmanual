@@ -5,8 +5,6 @@ description: A protocol for setting up a generic PCR.
 
 # Generic PCR Protocol
 
----
-
 ## Materials
 - Template DNA
 - Forward primer (10 µM working stock)

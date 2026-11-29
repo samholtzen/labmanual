@@ -7,8 +7,7 @@ description: A protocol for chemically transforming E. coli.
 
 Adapted from NEB’s “High Efficiency Transformation Protocol” and “5 Minute Transformation Protocol”
 
-### Components
-
+## Materials
 - NEB 5-alpha
 - Heat block
 - Ice
@@ -16,8 +15,7 @@ Adapted from NEB’s “High Efficiency Transformation Protocol” and “5 Minu
 - SOC
 - Plates
 
-### Protocol:
-
+## Protocol
 1. Thaw a tube of NEB 5-alpha Competent *E. coli* cells on ice until the last ice crystals disappear. Mix gently and carefully pipette 50 µl of cells into a transformation tube on ice.
 2. Add 1-5 µl containing 1 pg-100 ng of plasmid DNA to the cell mixture. Carefully flick the tube 4-5 times to mix cells and DNA. **Do not vortex.**
 3. Place the mixture on ice for 5 minutes. Do not mix.

@@ -27,17 +27,17 @@ That is the target. Everything under "Not in the MVP" is deliberately deferred s
 - **Every page now has its own meta description.**
 - **The site works on a phone.**
 - **Wrote fuller figure captions.** 
-
-## Phase 2 — reader quality of life
+- **The five protocols share one skeleton.** All of them now open with `## Materials` and `## Protocol`; no heading skips a level, `protocols/pcr.md` has lost its stray horizontal rule, and the scrambled ordered lists in [`protocols/golden-gate.md`](protocols/golden-gate.md) and [`protocols/t4-ligase.md`](protocols/t4-ligase.md) count up properly in the source.
+- **The Manual can be cited.** [`CITATION.cff`](CITATION.cff) gives GitHub's "Cite this repository" button an APA and BibTeX entry. It carries no `version:` or `date-released:`, because there are no tagged releases yet.
+- **`AGENTS.md` is linked from `CONTRIBUTING.md`,** from the AI statement and from the development-environment section.
+- **The credits page writes itself.** [`credits.md`](credits.md) lists everyone in the git history, including anyone named in a `Co-authored-by:` trailer, which is how to credit a person who sent text for a maintainer to commit. [`tools/site/credits.py`](tools/site/credits.py) regenerates it on every build, [`.mailmap`](.mailmap) merges one person's several addresses, and the workflows now check out the full history so the list is complete. Only the name and GitHub profile are published, never an email.
 
 ## Phase 3 — contributor infrastructure
 
-- [ ] **Settle on one protocol template and apply it to all five.** Heading levels disagree today: two protocols open with `### Components` (an `h3` directly under the title, skipping `h2`), three with `## Materials`, and [`protocols/pcr.md`](protocols/pcr.md) has a stray horizontal rule. Suggested shape: Materials, Time, Safety, Protocol, Expected result.
+- [ ] **Finish the protocol template.** The skeleton is now the same in all five (Materials, Protocol), but three sections of the suggested shape are still missing and each needs writing rather than moving: **Time**, **Safety** (see the next item), and **Expected result**. [`protocols/pcr.md`](protocols/pcr.md) already has a `### Verification` section that is an expected result in all but name; the other four have nothing.
 - [ ] **Add safety notes to the protocols.** The [pull request template](.github/pull_request_template.md) asks contributors for safety considerations, but none of the five existing protocols model what that looks like, and the text already implies real hazards: liquid nitrogen in [`units/mammalian-cells/storing.md`](units/mammalian-cells/storing.md), gel stains, Bunsen burners, trypsin and DMSO handling.
 - [ ] **Add the missing incubation time** in step 5 of [`protocols/restriction-digest.md`](protocols/restriction-digest.md), which gives a temperature but no duration.
-- [ ] **Add a credits page.** [`CONTRIBUTING.md`](CONTRIBUTING.md) promises that contributors are credited for their changes, and that promise has nowhere to live yet.
-- [ ] **Add a `CITATION.cff`,** so the Manual can be cited properly.
-- [ ] **Link `AGENTS.md` from `CONTRIBUTING.md`,** now that it is contributor-facing.
+- [ ] **Write the credits page's opening paragraph.** The page and its generated list are live; the paragraph above the list is placeholder scaffolding, marked with a `% TODO (human)` comment, and needs your voice.
 
 ## Phase 4 — content
 

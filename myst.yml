@@ -25,6 +25,7 @@ project:
     - github-features.md
     - workflow-notes.md
     - CONTRIBUTING.md
+    - CITATION.cff
     - ROADMAP.md
     # Drafts: present in the repository, not yet published. When one is
     # ready to be read, delete its line here and add it to toc: above.
@@ -67,6 +68,7 @@ project:
         - file: protocols/golden-gate.md
         - file: protocols/chemical-transformation-of-e-coli.md
     - file: units/glossary.md
+    - file: credits.md
 site:
   # The book theme has no tagged releases, so it is pinned to a commit of
   # https://github.com/myst-templates/book-theme. To upgrade, replace the hash
