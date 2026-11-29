@@ -26,5 +26,5 @@ This cycle is repeated 20-40 times, each time doubling the number of individual 
 :label: fig-pcr
 :alt: Polymerase chain reaction, describing the starting material, cycles of PCR, and the exponential nature of the reaction.
 
-Polymerase chain reaction
+Polymerase chain reaction mechanism and steps. Taq polymerase, primers, DNA template, and dNTPs are required for a typical PCR. During a cycle, the DNA is separated by heat (melting), and primers are allowed to bind (annealing). The DNA polymerase then extends the complementary strand using the template and free nucleotides (extension). The cycle then repeats.
 :::

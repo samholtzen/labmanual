@@ -26,10 +26,9 @@ That is the target. Everything under "Not in the MVP" is deliberately deferred s
 - **All five figures have their own alt text,** instead of a copy of the caption. The captions are still open, below.
 - **Every page now has its own meta description.**
 - **The site works on a phone.**
+- **Wrote fuller figure captions.** 
 
 ## Phase 2 — reader quality of life
-
-- [ ] **Write fuller figure captions.** They are still short labels, and a textbook caption should let someone skim the figures alone and still learn something. While there, the alt text for the nuclease figure in [`units/cloning/restriction-ligation.md`](units/cloning/restriction-ligation.md) names the topic without saying what the diagram shows.
 
 ## Phase 3 — contributor infrastructure
 

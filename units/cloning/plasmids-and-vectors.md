@@ -24,5 +24,5 @@ A plasmid is a circular piece of DNA that contains genetic regions encoded in it
 :label: fig-plasmid
 :alt: A prototypical plasmid with regions like the MCS, antibiotic resistance marker, and origin of replication labeled.
 
-A prototypical plasmid
+A prototypical plasmid with common features annotated.
 :::
