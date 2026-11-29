@@ -1,3 +1,7 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
 # Growing mammalian cells
 
 Revisiting the ecological metaphor for cell culture I referenced in the section on [bacteria](/units/bacteria/culture.md#the-bacterial-culture-life-cycle), mammalian cell growth follows a similar model. In a growth vessel, adherent cells will use nutrients to divide and (for the most part) will continue to consume nutrients and divide until the population reaches carrying capacity. The carrying capacity of the growth vessel is defined not only by available nutrients, but also growth surface area and the accumulation of toxic metabolites. Population dynamics aside, these attributes of mammalian cell culture represent a handful of practical guidelines for the day-to-day maintenance of mammalian cell lines:

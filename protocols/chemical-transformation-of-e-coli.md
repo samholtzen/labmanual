@@ -1,3 +1,8 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
+
 # Chemical transformation of E. coli
 
 Adapted from NEB’s “High Efficiency Transformation Protocol” and “5 Minute Transformation Protocol”

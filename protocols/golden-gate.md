@@ -1,3 +1,9 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
+
+
 # Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with PaqCI
 
 Adapted from "Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with PaqCI" from NEB.

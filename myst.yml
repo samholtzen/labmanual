@@ -11,6 +11,7 @@ project:
     code: MIT
   # No "Edit this page" button; changes go through Issues and pull requests.
   edit_url: null
+  thumbnail: media/social-card.png
   numbering:
     figure: true
   # Only files listed under toc: become pages. Exclusions keep the build from
@@ -76,6 +77,7 @@ site:
   options:
     logo_text: The Lab Manual
     style: tools/site/style.css
+    favicon: tools/site/favicon.ico
     # Keep URLs mirroring the file tree (/protocols/pcr/) instead of flattening
     # them (which would make the PCR chapter and protocol collide).
     folders: true

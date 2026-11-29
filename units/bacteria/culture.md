@@ -1,3 +1,7 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
 # Culturing *E. coli* in both liquid and solid substrates
 
 ## Liquid culture

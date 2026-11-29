@@ -1,3 +1,7 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
 # Restriction/Ligation Cloning
 
 ## Restriction Enzymes
@@ -6,7 +10,7 @@
 
 :::{figure} /media/restriction_enzymes.png
 :label: fig-restriction-enzymes
-:alt: nucleases
+:alt: the lineage of nuclease terminology
 
 nucleases
 :::
@@ -22,22 +26,16 @@ The most common form of DNA ligase used in the lab is T4 DNA ligase, an enzyme t
 
 :::{figure} /media/t4_ligase.png
 :label: fig-t4-ligase
-:alt: Ligation with T4 DNA ligase
+:alt: Ligation with T4 ligase, highlighting the requirement for phosphate groups, ATP, and the DNA ligase in the reaction.
 
 Ligation with T4 DNA ligase
 :::
 ## Protocols: Restriction Enzyme Cloning
 
-### [PCR Amplification of Insert](/protocols/pcr.md)
-
-### [Restriction Digest](/protocols/restriction-digest.md)
-
-### Gel Extraction & Cleanup
-
-PCR and restriction digest cleanup: e.g. Zymo Research's [DNA Clean & Concentrate Kit](https://www.zymoresearch.com/products/dna-clean-concentrator-5)
-
-Gel purification: e.g. NEB's [Monarch DNA Gel Extraction Kit](https://www.neb.com/en-us/products/t1020-monarch-dna-gel-extraction-kit)
-
-### [Ligation Reaction](/protocols/t4-ligase.md)
-
-### [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)
+1. [PCR Amplification of Insert](/protocols/pcr.md)
+2. [Restriction Digest](/protocols/restriction-digest.md)
+3. Gel extraction & cleanup
+   - PCR and restriction digest cleanup: e.g. Zymo Research's [DNA Clean & Concentrate Kit](https://www.zymoresearch.com/products/dna-clean-concentrator-5)
+   - Gel purification: e.g. NEB's [Monarch DNA Gel Extraction Kit](https://www.neb.com/en-us/products/t1020-monarch-dna-gel-extraction-kit)
+4. [Ligation Reaction](/protocols/t4-ligase.md)
+5. [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)

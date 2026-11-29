@@ -1,3 +1,8 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
+
 # Genetic manipulation
 
 Bacterial genomes and genotypes can be manipulated using tools such as {term}`transformation`, or introducing external genetic material into an organism. This can be simple (e.g. genetic recombination, mutagenesis) or complex (e.g. CRISPR/Cas9 editing, phage integrase). Before a bacteria can be successfully transformed, we must first do three things:

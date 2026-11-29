@@ -1,3 +1,7 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
 # Polymerase Chain Reaction (PCR)
 
 Polymerase chain reaction (PCR) is an indispensable technique in the tool belt of a biologist. At its core, PCR copies a DNA sequence using a template, a DNA polymerase, single-stranded DNA primers, and deoxynucleotide triphosphates:
@@ -20,7 +24,7 @@ This cycle is repeated 20-40 times, each time doubling the number of individual 
 
 :::{figure} /media/pcr.png
 :label: fig-pcr
-:alt: Polymerase chain reaction
+:alt: Polymerase chain reaction, describing the starting material, cycles of PCR, and the exponential nature of the reaction.
 
 Polymerase chain reaction
 :::

@@ -20,14 +20,16 @@ That is the target. Everything under "Not in the MVP" is deliberately deferred s
 - **`AGENTS.md` is tracked and current.** Recovered from the `miniprep` branch, updated for the Jupyter Book port, and now contributor-facing.
 - **Two stale claims removed from README's Purpose**, which said only the cloning unit existed.
 - **The glossary is written.** All 64 terms have real definitions; none are left as a `—` placeholder. Every chapter links into it with the `{term}` role, so a linked term shows its definition on hover, and the build fails on a `{term}` that has no entry.
+- **The cloning protocol lists no longer use links as headings.** Both chapters use an ordered list under one heading, so the page outline has no empty sections.
+- **The site has its own favicon,** from `tools/site/favicon.ico`.
+- **Shared links have a social card.** `media/social-card.png` is the site-wide `og:image`. Pages with a figure show that figure instead.
+- **All five figures have their own alt text,** instead of a copy of the caption. The captions are still open, below.
 
 ## Phase 2 — reader quality of life
 
-- [ ] **Give every page its own meta description.** All 22 pages currently emit the same site-wide description, which is the single biggest discoverability problem. One line of frontmatter per page. **Good first task.**
-- [ ] **Write real alt text for the five figures.** Each one's `alt` currently repeats its caption word for word, so screen-reader users get nothing. While there: the captions are two-to-four-word labels, and a textbook caption should let someone skim the figures alone and still learn something.
-- [ ] **Stop using links as headings.** [`units/cloning/restriction-ligation.md`](units/cloning/restriction-ligation.md) and [`units/cloning/golden-gate.md`](units/cloning/golden-gate.md) use `### [Link](...)` for their protocol lists, which puts empty sections in the page outline. A plain list under one real heading fixes it.
-- [ ] **Add a favicon.** The site currently serves the theme default, and [`tools/site/404.html`](tools/site/404.html) already points at `/favicon.ico`.
-- [ ] **Add one social card image** (`og:image`), so a link pasted into Slack or Bluesky is not blank.
+- [ ] **Give every page its own meta description.** The frontmatter is in place, but every `description:` is still the placeholder sentence, which must not ship. Write one for each of the 21 pages besides the home page, whose description comes from `project.description` in [`myst.yml`](myst.yml). The two unpublished drafts in `units/cloning/` have the placeholder too: fill it in or remove it. To find what is left: `grep -rn "One sentence of prose" units protocols`. **Good first task.**
+- [ ] **Write fuller figure captions.** They are still short labels, and a textbook caption should let someone skim the figures alone and still learn something. While there, the alt text for the nuclease figure in [`units/cloning/restriction-ligation.md`](units/cloning/restriction-ligation.md) names the topic without saying what the diagram shows.
+- [ ] **Fix the NotI fragments in `media/restriction_enzymes.png`.** The cut line is right, but the two products below it have their top and bottom overhang lengths swapped: they show 3' overhangs, and NotI leaves 5' overhangs.
 - [ ] **Check the site on a phone.** The media comparison table in [`units/bacteria/culture.md`](units/bacteria/culture.md) and the protocol reaction tables are the likely places for horizontal overflow.
 
 ## Phase 3 — contributor infrastructure

@@ -1,3 +1,7 @@
+---
+description: One sentence of prose, ~150 characters, written for someone reading a search result.
+---
+
 # Mammalian cells
 
 Isolation and maintenance of mammalian cells *ex vivo* (in one form or another) has been around since the 19th century, but techniques that were used back then bear little resemblance to those we use today. Like bacterial cells, culturing mammalian cells requires temperature control, nutrients, and a growth substrate. Mammalian cells, though, require a finer touch and constant monitoring to ensure their survival.
