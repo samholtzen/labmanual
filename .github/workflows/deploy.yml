@@ -1,11 +1,12 @@
-# Build the site with MkDocs and publish it to GitHub Pages.
+# Build the site with Jupyter Book 2 and publish it to GitHub Pages.
 #
 # Runs on every push to main (including merged PRs), and can be started by
 # hand from the Actions tab ("Run workflow").
 #
 # One-time setup: Settings -> Pages -> Build and deployment -> Source:
-# "GitHub Actions". A custom domain is set on that same page; no CNAME file
-# is needed, and the build picks up the new address automatically.
+# "GitHub Actions", with the custom domain labmanual.io set on that same page
+# (no CNAME file is needed). The site is built for https://labmanual.io, the
+# default in tools/site/build.py; pass --site-url there if the address changes.
 name: Deploy site
 
 on:
@@ -37,18 +38,19 @@ jobs:
           cache: pip
           cache-dependency-path: tools/site/requirements.txt
 
-      # Gives the site's public address: the custom domain if one is set,
-      # otherwise https://<user>.github.io/<repo>.
-      - id: pages
-        uses: actions/configure-pages@v5
+      # Jupyter Book renders the site with Node.js.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
 
-      # build.py installs the pinned requirements into .venv itself.
+      # build.py installs the pinned Jupyter Book into .venv itself, and fails
+      # on any build warning or broken internal link.
       - name: Build site
-        run: python tools/site/build.py --site-url "${{ steps.pages.outputs.base_url }}/"
+        run: python tools/site/build.py
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: _build/html
 
   deploy:
     needs: build

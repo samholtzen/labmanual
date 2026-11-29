@@ -4,7 +4,7 @@ Polymerase chain reaction (PCR) is an indispensable technique in the tool belt o
 
 - Template DNA: a DNA molecule containing the sequence to be copied
 - Thermostable DNA polymerase: a variant of DNA polymerase from a thermophilic bacterium (originally *Thermus aquaticus*, but variants from other species are also used).
-- Single-stranded DNA primers: short [**oligonucleotides**](/units/glossary.md#oligonucleotide) that are complementary to strands of the template DNA, often referred to as *forward* and *reverse* primers, indicating the direction in which they prime the polymerase to synthesize
+- Single-stranded DNA primers: short {term}`oligonucleotides <Oligonucleotide>` that are complementary to strands of the template DNA, often referred to as *forward* and *reverse* primers, indicating the direction in which they prime the polymerase to synthesize
 - Deoxynucleotide triphosphates (dNTPs): The building blocks of DNA. They are the substrate for DNA polymerase and will be chained together to form the complementary strand of DNA.
 
 A typical PCR is composed of four main steps, each taking place at a different temperature:
@@ -18,4 +18,9 @@ This cycle is repeated 20-40 times, each time doubling the number of individual 
 
 >I have intentionally left out the incubation times for each of these steps because it varies so widely between polymerases, templates, and reaction buffers. For example, polymerase synthesis rates range from 20-200 bases/s, which would require tuning the extension time considerably. Likewise, time spent annealing varies depending on the composition of the reaction buffer, the DNA polymerase used, and the composition of the primers. Heuristics can guide where to start, but the best way to determine reaction conditions is just to *start*.
 
-![Polymerase chain reaction](/media/pcr.png)
+:::{figure} /media/pcr.png
+:label: fig-pcr
+:alt: Polymerase chain reaction
+
+Polymerase chain reaction
+:::

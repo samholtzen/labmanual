@@ -1,0 +1,81 @@
+# Jupyter Book 2 (MyST) config for the lab manual site: settings and the
+# table of contents. Build with `python3 tools/site/build.py` (see
+# tools/site/README.md); add new pages under `toc:` below.
+version: 1
+project:
+  title: The Lab Manual
+  description: A living, community-editable guide to help bioengineers and new scientists get started in the wet lab.
+  github: https://github.com/samholtzen/labmanual
+  license:
+    content: CC-BY-4.0
+    code: MIT
+  # No "Edit this page" button; changes go through Issues and pull requests.
+  edit_url: null
+  numbering:
+    figure: true
+  # Only files listed under toc: become pages. Exclusions keep the build from
+  # reading drafts, notes, and tooling.
+  exclude:
+    - AGENTS.md
+    - COMMENTS.md
+    - openspec/**
+    - .claude/**
+    - contributing-notes.md
+    - github-features.md
+    - workflow-notes.md
+    - CONTRIBUTING.md
+    - ROADMAP.md
+    # Drafts: present in the repository, not yet published. When one is
+    # ready to be read, delete its line here and add it to toc: above.
+    - units/cloning/dna.md
+    - units/cloning/plasmid-prep.md
+    - tools/**
+    - _build/**
+    - .venv/**
+    - .github/**
+  # Units are groups whose first file (index.md) is the unit landing page;
+  # the children are its chapters, in reading order.
+  toc:
+    - file: index.md
+    - title: Units
+      children:
+        - file: units/cloning/index.md
+          children:
+            - file: units/cloning/plasmids-and-vectors.md
+            - file: units/cloning/restriction-ligation.md
+            - file: units/cloning/golden-gate.md
+            - file: units/cloning/pcr.md
+        - file: units/bacteria/index.md
+          children:
+            - file: units/bacteria/culture.md
+            - file: units/bacteria/strain-selection.md
+            - file: units/bacteria/genetic-manipulation.md
+        - file: units/mammalian-cells/index.md
+          children:
+            - file: units/mammalian-cells/growing.md
+            - file: units/mammalian-cells/maintaining.md
+            - file: units/mammalian-cells/storing.md
+        - file: units/foundations/index.md
+          children:
+            - file: units/foundations/aseptic-technique.md
+    - title: Protocols
+      children:
+        - file: protocols/pcr.md
+        - file: protocols/restriction-digest.md
+        - file: protocols/t4-ligase.md
+        - file: protocols/golden-gate.md
+        - file: protocols/chemical-transformation-of-e-coli.md
+    - file: units/glossary.md
+site:
+  # The book theme has no tagged releases, so it is pinned to a commit of
+  # https://github.com/myst-templates/book-theme. To upgrade, replace the hash
+  # with a newer commit from that repo's main branch, rebuild, and check pages.
+  template: https://github.com/myst-templates/book-theme/archive/4c368fe4d6f73889e273b4e85a12dd7136fb50e4.zip
+  parts:
+    primary_sidebar_footer: tools/site/sidebar-footer.md
+  options:
+    logo_text: The Lab Manual
+    style: tools/site/style.css
+    # Keep URLs mirroring the file tree (/protocols/pcr/) instead of flattening
+    # them (which would make the PCR chapter and protocol collide).
+    folders: true

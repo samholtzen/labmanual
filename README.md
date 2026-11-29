@@ -4,7 +4,7 @@
 
 ## Purpose
 
-The goal of this GitHub repo is to have a living document that is easily editable by members of the scientific community. Currently, I only have one section of content on molecular cloning (specifically traditional restriction/ligation cloning and Golden Gate, with more cloning techniques on the way). I am currently writing some more articles on bacterial and mammalian cell culture.
+The goal of this GitHub repo is to have a living document that is easily editable by members of the scientific community.
 
 Table of Contents:
 
@@ -24,14 +24,13 @@ Table of Contents:
 - [Foundations](/units/foundations/index.md)
   - [Aseptic Technique](/units/foundations/aseptic-technique.md)
 
-
 I would love to have feedback for what you'd want to see more of. If you have an idea for a specific topic, open an [issue](https://github.com/samholtzen/labmanual/issues) and we can collaborate on the best way to discuss a topic.
 
 If you want to contribute, please feel free to reach out!
 
 ## AI usage
 
-I use Claude for scaffolding the website builds and for proofreading, but none of the prose in this repository is AI generated. That means that I (or any contributor) write the text that the users actually read. If you are interested in contributing, I ask that you refrain from using Claude, or any other AI agent from generating text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
+I use Claude for scaffolding the website builds and for proofreading, but none of the prose in the Manual is AI generated. That means that I (or any contributor) write the text that the users actually read: the units, the protocols, and the glossary. The build tooling and the documentation that goes with it (`tools/`, `.github/`, and `AGENTS.md`) are scaffolding, and I do write those with Claude's help. If you are interested in contributing, I ask that you refrain from using Claude, or any other AI agent from generating text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
 
 ## License
 

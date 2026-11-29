@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Not-found page. build.py copies this to _build/html/404.html, which
+     GitHub Pages serves for any address that does not exist. It is plain
+     HTML (not a Jupyter Book page) so it works at any URL; colors and fonts
+     match tools/site/style.css. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · The Lab Manual</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <style>
+    :root {
+      --bg: #fffdf9;
+      --text: #292524;
+      --muted: #57534e;
+      --heading: #1c1917;
+      --link: #0f766e;
+      --link-hover: #0d9488;
+      --border: #e7e5e4;
+      --accent-bg: #f0fdfa;
+      --accent-border: #14b8a6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1917;
+        --text: #e7e5e4;
+        --muted: #a8a29e;
+        --heading: #fafaf9;
+        --link: #5eead4;
+        --link-hover: #99f6e4;
+        --border: #44403c;
+        --accent-bg: #134e4a40;
+        --accent-border: #2dd4bf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 1.125rem;
+      line-height: 1.7;
+    }
+    header {
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.25rem;
+    }
+    header a { color: var(--heading); text-decoration: none; }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 4rem 1rem;
+    }
+    .code {
+      font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--link);
+      margin: 0;
+    }
+    h1 {
+      font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+      margin: 0.25rem 0 1rem;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { color: var(--link-hover); }
+    .links {
+      list-style: none;
+      padding: 1rem 1.25rem;
+      margin: 2rem 0;
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent-border);
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .links li { margin: 0.25rem 0; }
+    .small { font-size: 1rem; color: var(--muted); }
+    @media (max-width: 480px) {
+      header { padding: 1rem; }
+      main { padding-top: 2.5rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><a href="/">The Lab Manual</a></header>
+  <main>
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p>There's no page at this address. It may have moved, or the link may have a typo.</p>
+    <ul class="links">
+      <li><a href="/">Home</a>, with the full list of units and chapters</li>
+      <li><a href="/units/glossary/">Glossary</a></li>
+    </ul>
+    <p class="small">Followed a broken link from this site? <a href="https://github.com/samholtzen/labmanual/issues">Let us know on GitHub</a>.</p>
+  </main>
+</body>
+</html>

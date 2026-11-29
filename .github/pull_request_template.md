@@ -29,7 +29,7 @@
 ## Checklist
 
 - [ ] The site builds locally with no errors (`python tools/site/build.py`).
-- [ ] New pages are added to the nav in `tools/site/mkdocs.yml`.
+- [ ] New pages are added to the `toc:` in `myst.yml`.
 - [ ] Sources are cited for new or changed claims.
 - [ ] Images are my own or properly licensed, and are stored in `media/`.
 - [ ] I wrote the prose myself. No AI-generated text (see the [AI statement](https://github.com/samholtzen/labmanual/blob/main/CONTRIBUTING.md#ai-statement)).

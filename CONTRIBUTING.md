@@ -4,7 +4,7 @@ Since science is constantly evolving, and new approaches are constantly being de
 
 ## AI statement
 
-I use Claude for scaffolding the website builds and for proofreading, but none of the prose in this repository is AI generated. That means that I (or any contributor) write the text that the users actually read. If you are interested in contributing, I ask that you refrain from using AI agents to generate text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
+I use Claude for scaffolding the website builds and for proofreading, but none of the prose in the Manual is AI generated. That means that I (or any contributor) write the text that the users actually read: the units, the protocols, and the glossary. The build tooling and the documentation that goes with it (`tools/`, `.github/`, and `AGENTS.md`) are scaffolding, and I do write those with Claude's help. If you are interested in contributing, I ask that you refrain from using AI agents to generate text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
 
 ## Ways to contribute
 
@@ -96,23 +96,21 @@ This will put you on a brand new branch for you to edit! Create, edit, or re-arr
 
 #### Getting your development environment up and running
 
-Since Markdown is a very common format for generating documentation for code, there are packages that convert markdown into HTML for rendering on a website. We use MkDocs to build our website, which is controlled by `tools/site/mkdocs.yml`. The build script, which is based on Python, can be run with a virtual environment `.venv` for local development.
+Since Markdown is a very common format for generating documentation for code, there are packages that convert markdown into HTML for rendering on a website. We use Jupyter Book to build our website, which is controlled by `myst.yml` at the root of the repository. The build script, which is based on Python, sets up a virtual environment `.venv` for local development on its first run. Jupyter Book also needs [Node.js](https://nodejs.org) installed (on a Mac, `brew install node`).
 
-When you're ready to test your changes, make the virtual environment and install the requirements:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r tools/site/requirements.txt
-```
-
-When it finishes installing, run a test build to make sure your environment installed correctly:
+When you're ready to test your changes, run a test build:
 
 ```bash
-python tools/site/build.py --serve
+python3 tools/site/build.py
 ```
 
-This will serve to `localhost:8000` if available, otherwise it will print the port it's serving the website on. Open that in your browser and click around!
+The first run installs everything it needs, so it takes a minute. The build stops with an error if a link or glossary term doesn't resolve, and tells you which file to fix. To see the site while you write, run:
+
+```bash
+python3 tools/site/build.py --serve
+```
+
+This serves the site at `localhost:3000` and reloads pages as you save. Open that in your browser and click around! See [`tools/site/README.md`](tools/site/README.md) for more, including how to add pages and how to link glossary terms.
 
 #### Commit your changes
 

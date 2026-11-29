@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Build the lab manual as a static website.
+"""Build the lab manual as a static website with Jupyter Book 2.
 
 Usage (from anywhere):
-    python3 tools/site/build.py            # build into _site/
-    python3 tools/site/build.py --serve    # build, then serve on localhost:8000
-    python3 tools/site/build.py --site-url https://example.org/labmanual/
+    python3 tools/site/build.py            # build into _build/html/
+    python3 tools/site/build.py --serve    # live preview with auto-reload
+    python3 tools/site/build.py --site-url https://example.org
 
 What it does:
-    1. Makes sure a project-local virtualenv has the pinned tooling.
-    2. Copies an allowlist of the Markdown sources into _build/docs/ (the
-       originals are never modified).
-    3. Rewrites root-relative links in the copies so they work at any base path.
-    4. Runs `mkdocs build --strict` to produce _site/.
+    1. Makes sure a project-local virtualenv has the pinned Jupyter Book.
+    2. Runs `jupyter-book build --html --strict` on myst.yml at the repo root,
+       and fails on any warning (Jupyter Book itself exits 0 on many).
+    3. Adds the not-found page (tools/site/404.html) and a forwarding page at
+       each address in REDIRECTS, then fails if any page links to a site path
+       that does not exist.
+    4. Writes the site's public address into the sitemap, robots.txt, and
+       page data. (The theme prerenders pages at a placeholder host,
+       http://pre.render, and has no setting for the real one.)
 
---site-url is optional. Without it the output is host-agnostic (works at any
-base path, pages load normally). With it, the theme's instant navigation is
-enabled and the sitemap uses that URL; use it for the deployed build.
-
-Only the standard library is used here so the script can bootstrap itself.
+Site settings and the table of contents live in myst.yml, not here.
+Only the standard library is used so the script can bootstrap itself.
 """
 
 import argparse
@@ -27,27 +28,53 @@ import re
 import shutil
 import subprocess
 import sys
-from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 REQUIREMENTS = HERE / "requirements.txt"
-MKDOCS_CONFIG = HERE / "mkdocs.yml"
-HOOKS = HERE / "hooks.py"
-ASSETS = HERE / "assets"
-STAGE = ROOT / "_build" / "docs"
-OUTPUT = ROOT / "_site"
+OUTPUT = ROOT / "_build" / "html"
+# Plain-HTML not-found page; GitHub Pages serves /404.html for missing paths.
+NOT_FOUND_PAGE = HERE / "404.html"
 
-# Only these paths are published. Everything else (lab_manual.md, AGENTS.md,
-# COMMENTS.md, openspec/, tools/, ...) is deliberately left out.
-ALLOWED_DIRS = ["units", "protocols", "media"]
-HOME_SOURCE = "README.md"
-HOME_TARGET = "index.md"
+DEFAULT_SITE_URL = "https://labmanual.io"
+PLACEHOLDER_HOST = "http://pre.render"
+# Built files that can contain the placeholder host.
+TEXT_SUFFIXES = {".html", ".json", ".xml", ".xsl", ".txt"}
 
-# Markdown link/image target that starts with "/" (root-relative), e.g.
-# ](/media/x.png) or ](/protocols/pcr.md#step-2). Group 1 = path, 2 = anchor.
-ROOT_RELATIVE = re.compile(r"\]\(\s*/([^)\s#]*)(#[^)\s]*)?\s*\)")
+# Addresses the site used to publish, and where each one now lives. GitHub
+# Pages serves only static files and cannot send a real "301 Moved
+# Permanently", so each old address gets a small page that forwards to the new
+# one. Keep an entry here forever once it ships: removing it breaks any link
+# or bookmark that still points at the old address.
+#
+# The protocol pages moved when the site was ported to Jupyter Book 2, which
+# turns an underscore in a file name into a hyphen in the URL. The files were
+# renamed to match, so that nothing in the repository uses underscores.
+REDIRECTS = {
+    "protocols/chemical_transformation_of_e_coli": "/protocols/chemical-transformation-of-e-coli/",
+    "protocols/golden_gate": "/protocols/golden-gate/",
+    "protocols/restriction_digest": "/protocols/restriction-digest/",
+    "protocols/t4_ligase": "/protocols/t4-ligase/",
+}
+
+# A forwarding page. The canonical link points search engines at the new
+# address; the refresh moves the reader there at once, and the link is there
+# for anyone whose browser does not act on it.
+REDIRECT_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved &middot; The Lab Manual</title>
+<link rel="canonical" href="{site_url}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p>This page moved to <a href="{target}">{site_url}{target}</a>.</p>
+</body>
+</html>
+"""
 
 
 def fail(message):
@@ -56,204 +83,200 @@ def fail(message):
 
 
 def normalize_site_url(value):
-    """Validate an http(s) URL and make sure it ends with a slash."""
+    """Validate an http(s) URL; return it without a trailing slash."""
     parts = urlsplit(value)
     if parts.scheme not in ("http", "https") or not parts.netloc:
-        fail(
-            "--site-url must be an http(s) URL such as https://example.org/labmanual/ "
-            "(got %r)." % value
-        )
-    return value if value.endswith("/") else value + "/"
+        fail("--site-url must be an http(s) URL such as https://labmanual.io (got %r)." % value)
+    return value.rstrip("/")
 
 
-def write_site_url_config(site_url):
-    """Write a config that inherits the main one and sets site_url.
-
-    Relative paths resolve against the config file that sets them, and this
-    file lives in _build/, so paths from mkdocs.yml are restated as absolute.
-    """
-    path = ROOT / "_build" / "mkdocs.site-url.yml"
-    path.write_text(
-        "INHERIT: %s\n"
-        "docs_dir: %s\n"
-        "site_dir: %s\n"
-        "hooks:\n"
-        "  - %s\n"
-        "site_url: %s\n" % (MKDOCS_CONFIG, STAGE, OUTPUT, HOOKS, site_url),
-        encoding="utf-8",
-    )
-    return path
-
-
-def write_robots_txt(site_url):
-    """Write robots.txt into the stage; MkDocs copies it to the site root.
-
-    Everything is crawlable. With a site URL, also point crawlers at the
-    sitemap (robots.txt needs an absolute URL for that, so it is skipped
-    for builds without one, which may be served from any address).
-    """
-    lines = ["User-agent: *", "Allow: /"]
-    if site_url:
-        lines += ["", "Sitemap: %ssitemap.xml" % site_url]
-    (STAGE / "robots.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
-def venv_python(venv):
+def venv_bin(venv, name):
     sub = "Scripts" if os.name == "nt" else "bin"
-    return venv / sub / ("python.exe" if os.name == "nt" else "python")
+    return venv / sub / (name + (".exe" if os.name == "nt" else ""))
 
 
 def ensure_venv(venv):
     """Create the venv and install pinned requirements when they changed."""
-    if sys.version_info < (3, 8):
-        fail("Python 3.8 or newer is required (found %s)." % sys.version.split()[0])
+    if sys.version_info < (3, 9):
+        fail("Python 3.9 or newer is required (found %s)." % sys.version.split()[0])
 
     wanted = hashlib.sha256(REQUIREMENTS.read_bytes()).hexdigest()
     stamp = venv / ".requirements.sha256"
-    py = venv_python(venv)
+    py = venv_bin(venv, "python")
 
-    if py.exists() and stamp.exists() and stamp.read_text().strip() == wanted:
-        return py
-
-    hint = (
-        "Install manually with:\n"
-        "  python3 -m venv %s\n"
-        "  %s -m pip install -r %s" % (venv, py, REQUIREMENTS)
-    )
-    try:
-        if not py.exists():
-            print("Creating virtualenv at %s" % venv)
-            subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
-        print("Installing pinned requirements")
-        subprocess.run(
-            [str(py), "-m", "pip", "install", "-q", "-r", str(REQUIREMENTS)],
-            check=True,
+    if not (py.exists() and stamp.exists() and stamp.read_text().strip() == wanted):
+        hint = (
+            "Install manually with:\n"
+            "  python3 -m venv %s\n"
+            "  %s -m pip install -r %s" % (venv, py, REQUIREMENTS)
         )
-    except (subprocess.CalledProcessError, OSError) as exc:
-        fail("could not set up the build tooling (%s).\n%s" % (exc, hint))
+        try:
+            if not py.exists():
+                print("Creating virtualenv at %s" % venv)
+                subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+            print("Installing pinned requirements")
+            subprocess.run(
+                [str(py), "-m", "pip", "install", "-q", "-r", str(REQUIREMENTS)],
+                check=True,
+            )
+        except (subprocess.CalledProcessError, OSError) as exc:
+            fail("could not set up the build tooling (%s).\n%s" % (exc, hint))
+        stamp.write_text(wanted + "\n")
 
-    stamp.write_text(wanted + "\n")
-    return py
+    jb = venv_bin(venv, "jupyter-book")
+    if not jb.exists():
+        fail("jupyter-book is missing from %s; delete that folder and rerun." % venv)
+    return jb
 
 
-def rewrite_links(text, page_rel, staged_files):
-    """Turn root-relative link targets into paths relative to the page.
+def check_node():
+    if shutil.which("node") is None:
+        fail(
+            "Node.js was not found. Jupyter Book needs it to build the site.\n"
+            "Install a current LTS release from https://nodejs.org (or `brew install node`)."
+        )
 
-    page_rel: staged page path relative to the stage root (posix), e.g.
-              "units/cloning/index.md".
-    staged_files: set of staged file paths (posix, relative to the stage).
+
+def run_build(command):
+    """Run the build, echoing its output; return (exit code, warning lines).
+
+    Jupyter Book exits 0 even with --strict when a cross-reference (such as
+    an unknown glossary term) does not resolve, so warnings are collected
+    here and treated as errors.
     """
-    page_dir = PurePosixPath(page_rel).parent
+    proc = subprocess.Popen(
+        command,
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    problems = []
+    for line in proc.stdout:
+        sys.stdout.write(line)
+        stripped = line.strip()
+        # Top-level warnings start with the emoji; the end-of-build summary
+        # repeats them indented under "- ", so skip those duplicates.
+        if stripped.startswith(("⚠", "⛔")):
+            problems.append(stripped)
+    return proc.wait(), problems
 
-    def replace(match):
-        target, anchor = match.group(1), match.group(2) or ""
-        if target == HOME_SOURCE:
-            target = HOME_TARGET
-        if target not in staged_files:
-            # Unknown target: leave it alone so mkdocs/strict reports it.
-            return match.group(0)
-        rel = os.path.relpath(target, start=str(page_dir))
-        return "](%s%s)" % (PurePosixPath(rel).as_posix(), anchor)
 
-    return ROOT_RELATIVE.sub(replace, text)
+# href/src values in built pages that point inside the site.
+INTERNAL_LINK = re.compile(r'(?:href|src)="(/[^"#?]*)')
 
 
-def stage_sources():
-    """Copy the allowlisted sources into a clean stage; return staged paths."""
-    if STAGE.exists():
-        shutil.rmtree(STAGE)
-    STAGE.mkdir(parents=True)
+def check_internal_links():
+    """Fail if a built page links to a site path that does not exist.
 
-    home = ROOT / HOME_SOURCE
-    if not home.is_file():
-        fail("%s not found in %s" % (HOME_SOURCE, ROOT))
-    shutil.copyfile(home, STAGE / HOME_TARGET)
+    Jupyter Book passes a Markdown link to a missing page through unchanged
+    (e.g. href="/units/nope.md") without a warning, so check the output.
+    """
+    broken = set()
+    for page in [*OUTPUT.rglob("index.html"), OUTPUT / "404.html"]:
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        for target in INTERNAL_LINK.findall(text):
+            if target.startswith("//"):
+                continue  # protocol-relative external URL
+            rel = unquote(target).strip("/")
+            if not rel:
+                continue
+            candidate = OUTPUT / rel
+            if not (candidate.is_file() or (candidate / "index.html").is_file()):
+                broken.add("%s -> %s" % (page.relative_to(OUTPUT).as_posix(), target))
+    if broken:
+        fail("links to pages or files that do not exist:\n  " + "\n  ".join(sorted(broken)))
 
-    ignore = shutil.ignore_patterns(".DS_Store")
-    for name in ALLOWED_DIRS:
-        src = ROOT / name
-        if not src.is_dir():
-            fail("expected directory %s is missing" % src)
-        shutil.copytree(src, STAGE / name, ignore=ignore)
 
-    # Site assets (e.g. the KaTeX hook) live with the tooling, not the content.
-    shutil.copytree(ASSETS / "javascripts", STAGE / "javascripts")
+def write_redirects(site_url):
+    """Add a forwarding page at each address the site used to publish.
 
-    staged = {
-        p.relative_to(STAGE).as_posix() for p in STAGE.rglob("*") if p.is_file()
-    }
-    for rel in sorted(staged):
-        if not rel.endswith(".md"):
+    Runs before check_internal_links, so that a redirect aimed at a page that
+    no longer exists fails the build instead of sending readers to a dead end.
+    """
+    for old, target in sorted(REDIRECTS.items()):
+        destination = OUTPUT / old
+        if (destination / "index.html").is_file():
+            fail(
+                "a real page is published at /%s/, so it cannot also be a "
+                "redirect; remove it from REDIRECTS in %s."
+                % (old, Path(__file__).name)
+            )
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "index.html").write_text(
+            REDIRECT_TEMPLATE.format(site_url=site_url, target=target),
+            encoding="utf-8",
+        )
+    return len(REDIRECTS)
+
+
+def set_site_url(site_url):
+    """Replace the theme's placeholder host with the public address."""
+    changed = 0
+    for path in OUTPUT.rglob("*"):
+        if path.suffix not in TEXT_SUFFIXES or not path.is_file():
             continue
-        page = STAGE / rel
-        original = page.read_text(encoding="utf-8")
-        updated = rewrite_links(original, rel, staged)
-        if updated != original:
-            page.write_text(updated, encoding="utf-8")
-
-    # Anything still root-relative could not be resolved; fail loudly.
-    leftovers = []
-    for rel in sorted(staged):
-        if rel.endswith(".md"):
-            text = (STAGE / rel).read_text(encoding="utf-8")
-            for m in ROOT_RELATIVE.finditer(text):
-                leftovers.append("%s: /%s" % (rel, m.group(1)))
-    if leftovers:
-        fail("unresolved root-relative links:\n  " + "\n  ".join(leftovers))
-    return staged
-
-
-def check_output():
-    """Fail if the built HTML has internal root-relative href/src values."""
-    bad = []
-    pattern = re.compile(r'(?:href|src)="/(?!/)')
-    for page in OUTPUT.rglob("*.html"):
-        # The theme's 404 page is served from arbitrary paths, so it always
-        # uses a root base; it is not a content page.
-        if page.name == "404.html":
-            continue
-        if pattern.search(page.read_text(encoding="utf-8", errors="ignore")):
-            bad.append(page.relative_to(OUTPUT).as_posix())
-    if bad:
-        fail("root-relative href/src found in output:\n  " + "\n  ".join(bad))
+        text = path.read_text(encoding="utf-8", errors="surrogateescape")
+        if PLACEHOLDER_HOST in text:
+            path.write_text(
+                text.replace(PLACEHOLDER_HOST, site_url),
+                encoding="utf-8",
+                errors="surrogateescape",
+            )
+            changed += 1
+    if not (OUTPUT / "sitemap.xml").is_file():
+        fail("expected %s after the build" % (OUTPUT / "sitemap.xml"))
+    return changed
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--serve", action="store_true", help="serve _site/ after building")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--serve",
+        action="store_true",
+        help="start a live preview server instead of a static build",
+    )
     parser.add_argument(
         "--site-url",
-        help="public URL of the site (enables instant navigation); optional",
+        default=DEFAULT_SITE_URL,
+        help="public address of the site (default: %(default)s)",
     )
     parser.add_argument(
         "--venv", type=Path, default=ROOT / ".venv", help="virtualenv location"
     )
     args = parser.parse_args()
 
-    site_url = normalize_site_url(args.site_url) if args.site_url else None
-    py = ensure_venv(args.venv)
-    stage_sources()
-    write_robots_txt(site_url)
-    config = write_site_url_config(site_url) if site_url else MKDOCS_CONFIG
-
-    print("Building site" + (" for %s" % site_url if site_url else ""))
-    result = subprocess.run(
-        [str(py), "-m", "mkdocs", "build", "--strict", "-f", str(config)]
-    )
-    if result.returncode != 0:
-        fail("mkdocs build failed (see output above).")
-    check_output()
-    print("Site written to %s" % OUTPUT)
+    site_url = normalize_site_url(args.site_url)
+    jb = ensure_venv(args.venv)
+    check_node()
 
     if args.serve:
-        print("Serving at http://localhost:%d (Ctrl+C to stop)" % args.port)
+        print("Starting preview server (Ctrl+C to stop)", flush=True)
         try:
-            subprocess.run(
-                [str(py), "-m", "http.server", str(args.port), "--directory", str(OUTPUT)]
-            )
+            subprocess.run([str(jb), "start"], cwd=ROOT)
         except KeyboardInterrupt:
             pass
+        return
+
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    print("Building site for %s" % site_url, flush=True)
+    # --ci keeps Jupyter Book from prompting or starting a server.
+    returncode, problems = run_build([str(jb), "build", "--html", "--strict", "--ci"])
+    if returncode != 0:
+        fail("jupyter-book build failed (see output above).")
+    if problems:
+        fail(
+            "the build reported %d warning(s); fix them before publishing:\n  %s"
+            % (len(problems), "\n  ".join(problems))
+        )
+    shutil.copyfile(NOT_FOUND_PAGE, OUTPUT / "404.html")
+    redirects = write_redirects(site_url)
+    check_internal_links()
+    set_site_url(site_url)
+    print("Site written to %s (%d redirect(s))" % (OUTPUT, redirects))
 
 
 if __name__ == "__main__":
