@@ -39,11 +39,19 @@ The preview server skips the build checks, so run a normal build before you open
 
 Every push to `main` runs [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml), which runs the build above and publishes `_build/html/` to GitHub Pages. Nothing needs to be uploaded by hand.
 
+Every pull request runs [`.github/workflows/build.yml`](../../.github/workflows/build.yml), which runs the same build and publishes nothing. A pull request that breaks the build, a glossary term, or an internal link fails there, before review.
+
 The site is built for `https://labmanual.io`. That address is written into the sitemap and `robots.txt`. If the address ever changes, pass `--site-url https://new.address` to `build.py` in the workflow.
+
+## Pages that moved
+
+GitHub Pages cannot send a real redirect, so `build.py` writes a small forwarding page at each old address listed in its `REDIRECTS` table. Add an entry whenever a published page's address changes, and keep the old entries: each one is the only thing standing between a link someone saved and a 404. The build fails if an entry points at a page that does not exist.
 
 ## What gets published
 
-Only pages listed under `toc:` in `myst.yml`, plus the images they use. `index.md` is the home page; it pulls in `README.md`, so the GitHub landing page and the site's home page stay in sync. Notes and tooling (`lab_manual.md`, `CONTRIBUTING.md`, `tools/`, and so on) are listed under `exclude:` and never read.
+Only pages listed under `toc:` in `myst.yml`, plus the images they use. `index.md` is the home page; it pulls in `README.md`, so the GitHub landing page and the site's home page stay in sync. Notes and tooling (`CONTRIBUTING.md`, `tools/`, and so on) are listed under `exclude:` and never read.
+
+`index.md` includes `README.md` in two pieces, cut at text markers, and puts the unit cards where README's plain table of contents sits. Those markers are quoted in `index.md`; if README's wording changes, the build fails and names the marker it could not find.
 
 ## How the content is laid out
 
@@ -56,7 +64,7 @@ The guide reads like a textbook: **units** (such as Bacterial Cell Culture) are 
 - **Cross-cutting techniques** that several units rely on (aseptic technique, gels, DNA quantification, and so on) go in the `foundations` unit.
 - **Reading order comes from `toc:`** in `myst.yml`, not from filenames or heading numbers. Do not number headings by hand. Each page gets "Previous" and "Next" links in that order.
 
-A page's address comes from its path, with underscores turned into hyphens: `protocols/t4_ligase.md` becomes `/protocols/t4-ligase/`, and `units/cloning/index.md` becomes `/units/cloning/`.
+A page's address comes from its path: `protocols/t4-ligase.md` becomes `/protocols/t4-ligase/`, and `units/cloning/index.md` becomes `/units/cloning/`. Use hyphens, not underscores, in a file name. Jupyter Book turns an underscore in a path into a hyphen in the address, so an underscore makes the file and its address disagree.
 
 ## Add a page
 

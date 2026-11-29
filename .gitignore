@@ -1,4 +1,3 @@
-AGENTS.md
 COMMENTS.md
 .claude/
 
@@ -6,3 +5,6 @@ COMMENTS.md
 .venv/
 _build/
 __pycache__/
+
+# macOS
+.DS_Store

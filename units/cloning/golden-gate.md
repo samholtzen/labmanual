@@ -14,6 +14,6 @@ Golden Gate cloning
 :::
 ## Protocol: Golden Gate Assembly
 
-### [One-Pot Assembly Reaction](/protocols/golden_gate.md)
+### [One-Pot Assembly Reaction](/protocols/golden-gate.md)
 
-### [Bacterial Transformation](/protocols/chemical_transformation_of_e_coli.md)
+### [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)

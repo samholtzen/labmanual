@@ -4,10 +4,17 @@ site:
   hide_outline: true
 ---
 
-% README.md is also the GitHub landing page; skip its "# The Lab Manual" line
-% because this page's title already shows it.
+% README.md is also the GitHub landing page, so the two stay in sync by
+% including it here. Two things differ on the site: README's "# The Lab Manual"
+% heading is skipped, because this page's title already shows it, and its plain
+% table of contents is replaced by the unit cards below. To do that, README is
+% included in two pieces, cut at the text markers named below, with the cards
+% in between. Editing either marker's wording in README will break this page,
+% so change it here too. Keep the cards and README's list in step when a unit
+% or chapter is added.
 :::{include} README.md
-:start-line: 1
+:start-after: The Lab Manual
+:end-before: Table of Contents:
 :::
 
 ## Units
@@ -42,3 +49,7 @@ site:
 :::
 
 ::::
+
+:::{include} README.md
+:start-at: I would love to have feedback
+:::

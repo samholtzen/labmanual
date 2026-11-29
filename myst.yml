@@ -16,7 +16,6 @@ project:
   # Only files listed under toc: become pages. Exclusions keep the build from
   # reading drafts, notes, and tooling.
   exclude:
-    - lab_manual.md
     - AGENTS.md
     - COMMENTS.md
     - openspec/**
@@ -25,6 +24,11 @@ project:
     - github-features.md
     - workflow-notes.md
     - CONTRIBUTING.md
+    - ROADMAP.md
+    # Drafts: present in the repository, not yet published. When one is
+    # ready to be read, delete its line here and add it to toc: above.
+    - units/cloning/dna.md
+    - units/cloning/plasmid-prep.md
     - tools/**
     - _build/**
     - .venv/**
@@ -57,10 +61,10 @@ project:
     - title: Protocols
       children:
         - file: protocols/pcr.md
-        - file: protocols/restriction_digest.md
-        - file: protocols/t4_ligase.md
-        - file: protocols/golden_gate.md
-        - file: protocols/chemical_transformation_of_e_coli.md
+        - file: protocols/restriction-digest.md
+        - file: protocols/t4-ligase.md
+        - file: protocols/golden-gate.md
+        - file: protocols/chemical-transformation-of-e-coli.md
     - file: units/glossary.md
 site:
   # The book theme has no tagged releases, so it is pinned to a commit of

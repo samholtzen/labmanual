@@ -10,8 +10,9 @@ What it does:
     1. Makes sure a project-local virtualenv has the pinned Jupyter Book.
     2. Runs `jupyter-book build --html --strict` on myst.yml at the repo root,
        and fails on any warning (Jupyter Book itself exits 0 on many).
-    3. Adds the not-found page (tools/site/404.html), then fails if any page
-       links to a site path that does not exist.
+    3. Adds the not-found page (tools/site/404.html) and a forwarding page at
+       each address in REDIRECTS, then fails if any page links to a site path
+       that does not exist.
     4. Writes the site's public address into the sitemap, robots.txt, and
        page data. (The theme prerenders pages at a placeholder host,
        http://pre.render, and has no setting for the real one.)
@@ -41,6 +42,39 @@ DEFAULT_SITE_URL = "https://labmanual.io"
 PLACEHOLDER_HOST = "http://pre.render"
 # Built files that can contain the placeholder host.
 TEXT_SUFFIXES = {".html", ".json", ".xml", ".xsl", ".txt"}
+
+# Addresses the site used to publish, and where each one now lives. GitHub
+# Pages serves only static files and cannot send a real "301 Moved
+# Permanently", so each old address gets a small page that forwards to the new
+# one. Keep an entry here forever once it ships: removing it breaks any link
+# or bookmark that still points at the old address.
+#
+# The protocol pages moved when the site was ported to Jupyter Book 2, which
+# turns an underscore in a file name into a hyphen in the URL. The files were
+# renamed to match, so that nothing in the repository uses underscores.
+REDIRECTS = {
+    "protocols/chemical_transformation_of_e_coli": "/protocols/chemical-transformation-of-e-coli/",
+    "protocols/golden_gate": "/protocols/golden-gate/",
+    "protocols/restriction_digest": "/protocols/restriction-digest/",
+    "protocols/t4_ligase": "/protocols/t4-ligase/",
+}
+
+# A forwarding page. The canonical link points search engines at the new
+# address; the refresh moves the reader there at once, and the link is there
+# for anyone whose browser does not act on it.
+REDIRECT_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved &middot; The Lab Manual</title>
+<link rel="canonical" href="{site_url}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p>This page moved to <a href="{target}">{site_url}{target}</a>.</p>
+</body>
+</html>
+"""
 
 
 def fail(message):
@@ -156,6 +190,28 @@ def check_internal_links():
         fail("links to pages or files that do not exist:\n  " + "\n  ".join(sorted(broken)))
 
 
+def write_redirects(site_url):
+    """Add a forwarding page at each address the site used to publish.
+
+    Runs before check_internal_links, so that a redirect aimed at a page that
+    no longer exists fails the build instead of sending readers to a dead end.
+    """
+    for old, target in sorted(REDIRECTS.items()):
+        destination = OUTPUT / old
+        if (destination / "index.html").is_file():
+            fail(
+                "a real page is published at /%s/, so it cannot also be a "
+                "redirect; remove it from REDIRECTS in %s."
+                % (old, Path(__file__).name)
+            )
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "index.html").write_text(
+            REDIRECT_TEMPLATE.format(site_url=site_url, target=target),
+            encoding="utf-8",
+        )
+    return len(REDIRECTS)
+
+
 def set_site_url(site_url):
     """Replace the theme's placeholder host with the public address."""
     changed = 0
@@ -217,9 +273,10 @@ def main():
             % (len(problems), "\n  ".join(problems))
         )
     shutil.copyfile(NOT_FOUND_PAGE, OUTPUT / "404.html")
+    redirects = write_redirects(site_url)
     check_internal_links()
     set_site_url(site_url)
-    print("Site written to %s" % OUTPUT)
+    print("Site written to %s (%d redirect(s))" % (OUTPUT, redirects))
 
 
 if __name__ == "__main__":

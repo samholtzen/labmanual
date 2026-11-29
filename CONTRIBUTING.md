@@ -4,7 +4,7 @@ Since science is constantly evolving, and new approaches are constantly being de
 
 ## AI statement
 
-I use Claude for scaffolding the website builds and for proofreading, but none of the prose in this repository is AI generated. That means that I (or any contributor) write the text that the users actually read. If you are interested in contributing, I ask that you refrain from using AI agents to generate text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
+I use Claude for scaffolding the website builds and for proofreading, but none of the prose in the Manual is AI generated. That means that I (or any contributor) write the text that the users actually read: the units, the protocols, and the glossary. The build tooling and the documentation that goes with it (`tools/`, `.github/`, and `AGENTS.md`) are scaffolding, and I do write those with Claude's help. If you are interested in contributing, I ask that you refrain from using AI agents to generate text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
 
 ## Ways to contribute
 

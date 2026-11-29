@@ -30,7 +30,7 @@ Ligation with T4 DNA ligase
 
 ### [PCR Amplification of Insert](/protocols/pcr.md)
 
-### [Restriction Digest](/protocols/restriction_digest.md)
+### [Restriction Digest](/protocols/restriction-digest.md)
 
 ### Gel Extraction & Cleanup
 
@@ -38,6 +38,6 @@ PCR and restriction digest cleanup: e.g. Zymo Research's [DNA Clean & Concentrat
 
 Gel purification: e.g. NEB's [Monarch DNA Gel Extraction Kit](https://www.neb.com/en-us/products/t1020-monarch-dna-gel-extraction-kit)
 
-### [Ligation Reaction](/protocols/t4_ligase.md)
+### [Ligation Reaction](/protocols/t4-ligase.md)
 
-### [Bacterial Transformation](/protocols/chemical_transformation_of_e_coli.md)
+### [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)
