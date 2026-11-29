@@ -14,6 +14,8 @@ There is no linter, but there are automated checks: the build fails on any warni
 | --- | --- |
 | `README.md` | The GitHub landing page, and the table of contents. The site's home page includes it, so it is also reader-facing prose |
 | `index.md` | The site's home page. Includes `README.md` in two pieces, with the unit cards in place of README's plain table of contents |
+| `CONTRIBUTING.md` | The contributor guide. Lives at the repo root because GitHub looks for it there and links it from every issue and pull request. It is the file to edit |
+| `contribute.md` | The site's copy of `CONTRIBUTING.md`, which it includes rather than duplicates. Published at `/contribute/`. Only its frontmatter and closing note are written here |
 | `myst.yml` | Site settings and the table of contents (`toc:`), at the repo root. Only files listed under `toc:` are published |
 | `units/` | Textbook units (background and concepts). Each unit is a directory whose `index.md` is the unit introduction, and each chapter is one `.md` file inside it, e.g. `units/bacteria/strain-selection.md`. `units/foundations/` holds techniques shared by several units, and `units/glossary.md` is a single page |
 | `protocols/` | Step-by-step protocols, linked from chapters |
@@ -47,6 +49,7 @@ File names use hyphens, never underscores: Jupyter Book turns an underscore in a
 - **Protocols** stay generic, with optional notes on the knobs each lab can turn. Do not add lab-specific details such as where reagents are stored.
 - **Structure:** the guide is organized as units (directories under `units/`) split into chapters (one `.md` file each, with a single `#` title). New topics get a chapter file inside an existing unit, or a new unit directory with an `index.md`. Add `protocols/` pages if needed (protocols stay flat, one file each), a `- file:` entry under `toc:` in `myst.yml`, a README table of contents entry, and a matching line in that unit's card in `index.md`. Techniques that several units rely on go in `units/foundations/`. See `tools/site/README.md`.
 - **Links and images** use root-relative paths (`/media/x.png`, `/units/x/index.md`), which is what the built site expects. Do not convert paths in bulk unless asked.
+  - `CONTRIBUTING.md` is the exception, because it is rendered twice: by GitHub from the repo root, and by the site through `contribute.md`. A relative link there to a file the site does not publish (`AGENTS.md`, anything under `.github/` or `tools/`) resolves on GitHub and dangles on the site, failing the build. Write those as absolute `github.com` URLs.
 
 ## Workflow
 
