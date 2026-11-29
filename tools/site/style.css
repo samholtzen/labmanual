@@ -244,10 +244,8 @@ article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(2) {
 article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(3) {
   --lab-unit-bar: var(--lab-unit-3);
 }
-/* Foundations: the unit the others lean on, so it sits on sand. */
 article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(4) {
   --lab-unit-bar: var(--lab-unit-4);
-  background: var(--lab-card-accent-bg);
 }
 
 /* Home page only: the hero and the "under construction" notice. Both are
