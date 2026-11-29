@@ -10,7 +10,8 @@ What it does:
     1. Makes sure a project-local virtualenv has the pinned Jupyter Book.
     2. Runs `jupyter-book build --html --strict` on myst.yml at the repo root,
        and fails on any warning (Jupyter Book itself exits 0 on many).
-    3. Fails if a built page links to a site path that does not exist.
+    3. Adds the not-found page (tools/site/404.html), then fails if any page
+       links to a site path that does not exist.
     4. Writes the site's public address into the sitemap, robots.txt, and
        page data. (The theme prerenders pages at a placeholder host,
        http://pre.render, and has no setting for the real one.)
@@ -33,6 +34,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 REQUIREMENTS = HERE / "requirements.txt"
 OUTPUT = ROOT / "_build" / "html"
+# Plain-HTML not-found page; GitHub Pages serves /404.html for missing paths.
+NOT_FOUND_PAGE = HERE / "404.html"
 
 DEFAULT_SITE_URL = "https://labmanual.io"
 PLACEHOLDER_HOST = "http://pre.render"
@@ -138,7 +141,7 @@ def check_internal_links():
     (e.g. href="/units/nope.md") without a warning, so check the output.
     """
     broken = set()
-    for page in OUTPUT.rglob("index.html"):
+    for page in [*OUTPUT.rglob("index.html"), OUTPUT / "404.html"]:
         text = page.read_text(encoding="utf-8", errors="ignore")
         for target in INTERNAL_LINK.findall(text):
             if target.startswith("//"):
@@ -213,6 +216,7 @@ def main():
             "the build reported %d warning(s); fix them before publishing:\n  %s"
             % (len(problems), "\n  ".join(problems))
         )
+    shutil.copyfile(NOT_FOUND_PAGE, OUTPUT / "404.html")
     check_internal_links()
     set_site_url(site_url)
     print("Site written to %s" % OUTPUT)

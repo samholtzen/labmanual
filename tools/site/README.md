@@ -136,6 +136,7 @@ Refer to it elsewhere with `[](#fig-pcr)`, which becomes "Figure 1".
 | `requirements.txt` | The pinned Jupyter Book version |
 | `style.css` | Theme overrides: colors (light and dark), fonts, asides, figures, cards |
 | `sidebar-footer.md` | The line at the bottom of the left sidebar |
+| `404.html` | The "Page not found" page. Plain HTML with its own copy of the site colors and fonts, so update it if `style.css` changes |
 
 ## Upgrading
 
