@@ -1,3 +1,7 @@
+---
+description: A protocol for setting up a generic restriction digest.
+---
+
 # Restriction Digest
 
 ## Materials

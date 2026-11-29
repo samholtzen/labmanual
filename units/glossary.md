@@ -1,3 +1,7 @@
+---
+description: A glossary of common molecular biology terms used in this manual.
+---
+
 # Glossary
 
 ## A

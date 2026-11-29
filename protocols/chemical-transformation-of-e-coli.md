@@ -1,3 +1,8 @@
+---
+description: A protocol for chemically transforming E. coli.
+---
+
+
 # Chemical transformation of E. coli
 
 Adapted from NEB’s “High Efficiency Transformation Protocol” and “5 Minute Transformation Protocol”

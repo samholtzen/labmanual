@@ -1,3 +1,7 @@
+---
+description: A description of storing mammalian cells.
+---
+
 # Storing mammalian cells
 
 ## Freezing cells

@@ -1,3 +1,7 @@
+---
+description: An overview of the fundamentals that are used daily in the wet lab.
+---
+
 # Foundations
 
 Every protocol in this guide assumes a handful of small skills: running a gel, knowing how much DNA is in a tube, cleaning up a reaction, and doing the arithmetic that turns a recipe into volumes you can actually pipette. None of them belong to any single topic, which is why they get their own unit instead of being tucked into cloning or cell culture.

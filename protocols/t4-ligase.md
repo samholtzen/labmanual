@@ -1,3 +1,8 @@
+---
+description: A protocol for setting up a DNA ligation with T4 ligase.
+---
+
+
 # DNA Ligation with T4 DNA Ligase
 
 ## Materials

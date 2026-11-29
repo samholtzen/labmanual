@@ -1,3 +1,7 @@
+---
+description: A description of the Bacteria unit.
+---
+
 # Bacteria
 
 Bacteria are the prokaryotic workhorses of the wet lab. The most common species of bacteria used for routine techniques such as plasmid cloning and protein expression is *Escherichia coli* (*E. coli*), with countless others harnessed for their unique chemistry and thus their ability to carry out biocatalysis. For the sake of this practical guide, we will focus only on *E. coli*.

@@ -1,3 +1,9 @@
+---
+description: A protocol for setting up a golden gate reaction with PaqCI.
+---
+
+
+
 # Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with PaqCI
 
 Adapted from "Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with PaqCI" from NEB.

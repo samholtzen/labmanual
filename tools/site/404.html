@@ -10,30 +10,42 @@
   <meta name="robots" content="noindex">
   <title>Page not found · The Lab Manual</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
   <style>
     :root {
-      --bg: #fffdf9;
-      --text: #292524;
-      --muted: #57534e;
-      --heading: #1c1917;
-      --link: #0f766e;
-      --link-hover: #0d9488;
-      --border: #e7e5e4;
-      --accent-bg: #f0fdfa;
-      --accent-border: #14b8a6;
+      --bg: #ffffff;
+      --surface: #faf4e4;
+      --text: #001219;
+      --muted: #42585e;
+      --heading: #001219;
+      --link: #005f73;
+      --link-hover: #003e4d;
+      --link-underline: #94d2bd;
+      --border: #e7e0d0;
+      --rule-strong: #001219;
+      --code: #ca6702;
+      --teal: #005f73;
+      --teal-bright: #0a9396;
+      --gold: #ee9b00;
+      --ochre: #ca6702;
+      --rust: #bb3e03;
+      --button-text: #ffffff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #1c1917;
-        --text: #e7e5e4;
-        --muted: #a8a29e;
-        --heading: #fafaf9;
-        --link: #5eead4;
-        --link-hover: #99f6e4;
-        --border: #44403c;
-        --accent-bg: #134e4a40;
-        --accent-border: #2dd4bf;
+        --bg: #001219;
+        --surface: #06262e;
+        --text: #e7e0cf;
+        --muted: #9fb3b8;
+        --heading: #e7e0cf;
+        --link: #94d2bd;
+        --link-hover: #c5e7d9;
+        --link-underline: #0a9396;
+        --border: #123b45;
+        --rule-strong: #e7e0cf;
+        --code: #ee9b00;
+        --teal: #0a9396;
+        --button-text: #001219;
       }
     }
     * { box-sizing: border-box; }
@@ -44,15 +56,27 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--text);
-      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-      font-size: 1.125rem;
+      font-family: Archivo, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
       line-height: 1.7;
     }
     header {
       padding: 1rem 2rem;
-      border-bottom: 1px solid var(--border);
-      font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      /* The same five-color stripe that sits under the site's masthead. */
+      background-image: linear-gradient(
+        to right,
+        #005f73 0 38%,
+        #0a9396 38% 54%,
+        #ee9b00 54% 77%,
+        #ca6702 77% 92%,
+        #bb3e03 92% 100%
+      );
+      background-repeat: no-repeat;
+      background-size: 100% 5px;
+      background-position: bottom left;
       font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
     header a { color: var(--heading); text-decoration: none; }
     main {
@@ -63,36 +87,48 @@
       padding: 4rem 1rem;
     }
     .code {
-      font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--link);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--code);
       margin: 0;
     }
     h1 {
-      font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
       font-size: 2.5rem;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       color: var(--heading);
-      margin: 0.25rem 0 1rem;
+      margin: 0.5rem 0 1rem;
     }
-    a { color: var(--link); text-underline-offset: 3px; }
+    a {
+      color: var(--link);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--link-underline);
+    }
     a:hover { color: var(--link-hover); }
     .links {
       list-style: none;
-      padding: 1rem 1.25rem;
+      padding: 1.25rem 1.5rem;
       margin: 2rem 0;
-      background: var(--accent-bg);
-      border-left: 4px solid var(--accent-border);
-      border-radius: 0 0.5rem 0.5rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.125rem;
     }
     .links li { margin: 0.25rem 0; }
-    .small { font-size: 1rem; color: var(--muted); }
+    .small {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      border-top: 2px solid var(--rule-strong);
+      padding-top: 1.25rem;
+    }
     @media (max-width: 480px) {
       header { padding: 1rem; }
       main { padding-top: 2.5rem; }
       h1 { font-size: 2rem; }
+      .code { font-size: 3rem; }
     }
   </style>
 </head>

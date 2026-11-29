@@ -1,3 +1,8 @@
+---
+description: An article describing the Golden Gate cloning procedure.
+---
+
+
 # Golden Gate Assembly
 
 Traditional {term}`restriction/ligation` cloning using type II enzymes and a T4 ligase is useful for joining one or two inserts into vector. This requires *multiple* restriction enzymes, each with a different recognition sequence. Since the pool of palindromic sequences between 5 and 6 nucleotides in length is limited, increasing the number of inserts becomes very difficult. This is why we turn to type IIS restriction enzymes for multi-insert cloning.
@@ -8,12 +13,11 @@ Although it requires some very precise design, one can design a vector that has 
 
 :::{figure} /media/golden_gate.png
 :label: fig-golden-gate
-:alt: Golden Gate cloning
+:alt: Golden gate cloning, with a description of destroyed restriction enzyme sites and a scarless assembly.
 
 Golden Gate cloning
 :::
 ## Protocol: Golden Gate Assembly
 
-### [One-Pot Assembly Reaction](/protocols/golden-gate.md)
-
-### [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)
+1. [One-Pot Assembly Reaction](/protocols/golden-gate.md)
+2. [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)

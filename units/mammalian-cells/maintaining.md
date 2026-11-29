@@ -1,3 +1,7 @@
+---
+description: An article describing the fundamentals of maintaining mammalian cells in culture.
+---
+
 # Maintaining mammalian cells
 
 Once cells touch the plate, a timer starts. Because most cell lines proliferate following the logistic curves discussed in the section on [bacterial culture](/units/bacteria/culture.md), cells will deplete nutrients and get overcrowded over time. This requires a consistent schedule of moving cells from a higher density to a lower density. We call this process {term}`passaging` or {term}`splitting` (these terms are practically the same, semantically there is a slight difference).

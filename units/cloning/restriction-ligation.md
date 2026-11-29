@@ -1,3 +1,7 @@
+---
+description: An overview of restriction digests and ligation cloning.
+---
+
 # Restriction/Ligation Cloning
 
 ## Restriction Enzymes
@@ -6,10 +10,11 @@
 
 :::{figure} /media/restriction_enzymes.png
 :label: fig-restriction-enzymes
-:alt: nucleases
+:alt: the lineage of nuclease terminology
 
-nucleases
+A visual description of nuclease terminology. Endo- and exonucleases describe the location of enzymatic action. 5' vs 3'-exonucleases describe the direction of digestion. Specific vs nonspecific endonucleases describe whether there is a preference in target sequence. Type II and type IIS describe whether the recognition site contains the cut site, or if the enzyme cuts upstream or downstream of its recognition site. 
 :::
+
 Type II and type IIS restriction enzymes are commonly used in molecular cloning due to their ability to recognize and cut at specific sequences of DNA. Type II enzymes recognize palindromic sequences of DNA and cut, leaving either sticky (ends with single-stranded overhangs) or blunt (coherent base paired) ends. Type IIS enzymes recognize a specific sequence, but do not cleave it. Instead, they cut specific sequences downstream, leaving sticky ends that can be any sequence.
 
 Like everything in biology, restriction enzymes are not perfect. Oftentimes, there is a {term}`consensus` sequence where enzymes cut, but this sequence is not always strictly obeyed. Therefore, enzymes exhibit {term}`star activity`, or off-target cutting. An example of this is the restriction enzyme BamHI, where the most common cutting sequence is `G|GATCC` but depending on salt concentration and pH, it can cut at other sites.
@@ -22,22 +27,16 @@ The most common form of DNA ligase used in the lab is T4 DNA ligase, an enzyme t
 
 :::{figure} /media/t4_ligase.png
 :label: fig-t4-ligase
-:alt: Ligation with T4 DNA ligase
+:alt: Ligation with T4 ligase, highlighting the requirement for phosphate groups, ATP, and the DNA ligase in the reaction.
 
-Ligation with T4 DNA ligase
+The mechanism of DNA ligation with T4 ligase. Each fragment must possess a 5' phosphate and a free 3' hydroxyl group. DNA ligase binds and catalyzes the formation of a new phosphodiester bond between the 5' and 3' termini, requiring magnesium and ATP.
 :::
 ## Protocols: Restriction Enzyme Cloning
 
-### [PCR Amplification of Insert](/protocols/pcr.md)
-
-### [Restriction Digest](/protocols/restriction-digest.md)
-
-### Gel Extraction & Cleanup
-
-PCR and restriction digest cleanup: e.g. Zymo Research's [DNA Clean & Concentrate Kit](https://www.zymoresearch.com/products/dna-clean-concentrator-5)
-
-Gel purification: e.g. NEB's [Monarch DNA Gel Extraction Kit](https://www.neb.com/en-us/products/t1020-monarch-dna-gel-extraction-kit)
-
-### [Ligation Reaction](/protocols/t4-ligase.md)
-
-### [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)
+1. [PCR Amplification of Insert](/protocols/pcr.md)
+2. [Restriction Digest](/protocols/restriction-digest.md)
+3. Gel extraction & cleanup
+   - PCR and restriction digest cleanup: e.g. Zymo Research's [DNA Clean & Concentrate Kit](https://www.zymoresearch.com/products/dna-clean-concentrator-5)
+   - Gel purification: e.g. NEB's [Monarch DNA Gel Extraction Kit](https://www.neb.com/en-us/products/t1020-monarch-dna-gel-extraction-kit)
+4. [Ligation Reaction](/protocols/t4-ligase.md)
+5. [Bacterial Transformation](/protocols/chemical-transformation-of-e-coli.md)

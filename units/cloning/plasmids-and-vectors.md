@@ -1,3 +1,7 @@
+---
+description: An introduction to plasmid DNA
+---
+
 # DNA, Plasmids, and Vectors
 
 A plasmid is a circular piece of DNA, with no start or end. Circular DNA is very stable, since it has no free 5’ or 3’-hydroxyl ends for {term}`nucleases <Nuclease>` to target. Plasmids were originally derived from bacteria, which harbor various kinds of plasmids encoding genes for reproduction, antibiotic resistance, and virulence. Humans can take advantage of plasmids as a vector for genetic alteration or introduction of a perturbation to an organism. Plasmids can vary widely, but those used for routine gene expression contain the following: 
@@ -18,7 +22,7 @@ A plasmid is a circular piece of DNA that contains genetic regions encoded in it
 
 :::{figure} /media/plasmid.png
 :label: fig-plasmid
-:alt: A prototypical plasmid
+:alt: A prototypical plasmid with regions like the MCS, antibiotic resistance marker, and origin of replication labeled.
 
-A prototypical plasmid
+A prototypical plasmid with common features annotated.
 :::

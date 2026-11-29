@@ -1,3 +1,8 @@
+---
+description: An article describing different strains of E. coli and their uses.
+---
+
+
 # *E. coli* strain selection
 
 The diversity of *E. coli* strains, like the diversity of bacteria writ large, is immense and a bit daunting. That said, for most applications, you will be using one or two strains of *E. coli* for your daily work. Below are two molecular biology techniques and the bacteria they use: cloning and protein expression.

@@ -5,13 +5,47 @@ site:
 ---
 
 % README.md is also the GitHub landing page, so the two stay in sync by
-% including it here. Two things differ on the site: README's "# The Lab Manual"
-% heading is skipped, because this page's title already shows it, and its plain
-% table of contents is replaced by the unit cards below. To do that, README is
-% included in two pieces, cut at the text markers named below, with the cards
-% in between. Editing either marker's wording in README will break this page,
-% so change it here too. Keep the cards and README's list in step when a unit
-% or chapter is added.
+% including it here. Three things are on this page only and are not in
+% README: the hero below, the "under construction" notice, and the unit
+% cards. README's "# The Lab Manual" heading is also skipped, because this
+% page's title already shows it, and its plain table of contents is
+% replaced by the unit cards. To do that, README is included in two pieces,
+% cut at the text markers named below, with the cards in between. Editing
+% either marker's wording in README will break this page, so change it here
+% too. Keep the cards and README's list in step when a unit or chapter is
+% added.
+
+::::{grid} 1 1 2 2
+:class: lab-hero
+
+:::{card}
+
+A living, community-maintained guide to help bioengineers and new scientists get started in the wet lab.
+
+[Foundations](/units/foundations/index.md)
+[Glossary](/units/glossary.md)
+:::
+
+:::{card}
+
+![The Lab Manual](/media/social-card.png)
+:::
+
+::::
+
+% A one-column grid, not a bare card: this theme renders a class on a
+% {grid} but drops one set on a {card}, so the grid is the only reliable
+% place to hang a style hook.
+::::{grid} 1 1 1 1
+:class: lab-banner
+
+:::{card}
+
+**This guide is currently ***under construction*** and will (hopefully) contain a wealth of knowledge to help the fledgling scientist get started in the wet lab**
+:::
+
+::::
+
 :::{include} README.md
 :start-after: The Lab Manual
 :end-before: Table of Contents:

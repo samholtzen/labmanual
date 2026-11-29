@@ -1,7 +1,5 @@
 # The Lab Manual
 
-**This guide is currently ***under construction*** and will (hopefully) contain a wealth of knowledge to help the fledgling scientist get started in the wet lab**
-
 ## Purpose
 
 The goal of this GitHub repo is to have a living document that is easily editable by members of the scientific community.
