@@ -1,7 +1,6 @@
-# Jupyter Book 2 (MyST) config for the lab manual site. SPIKE: evaluating a
-# move from MkDocs (tools/site/mkdocs.yml).
-# Install the pinned tools: pip install -r tools/site/jb/requirements.txt
-# Preview: jupyter-book start    Build static HTML: jupyter-book build --html
+# Jupyter Book 2 (MyST) config for the lab manual site: settings and the
+# table of contents. Build with `python3 tools/site/build.py` (see
+# tools/site/README.md); add new pages under `toc:` below.
 version: 1
 project:
   title: The Lab Manual
@@ -14,15 +13,20 @@ project:
   edit_url: null
   numbering:
     figure: true
+  # Only files listed under toc: become pages. Exclusions keep the build from
+  # reading drafts, notes, and tooling.
   exclude:
     - lab_manual.md
+    - AGENTS.md
+    - COMMENTS.md
+    - openspec/**
+    - .claude/**
     - contributing-notes.md
     - github-features.md
     - workflow-notes.md
     - CONTRIBUTING.md
     - tools/**
     - _build/**
-    - _site/**
     - .venv/**
     - .github/**
   # Units are groups whose first file (index.md) is the unit landing page;
@@ -64,9 +68,10 @@ site:
   # with a newer commit from that repo's main branch, rebuild, and check pages.
   template: https://github.com/myst-templates/book-theme/archive/4c368fe4d6f73889e273b4e85a12dd7136fb50e4.zip
   parts:
-    primary_sidebar_footer: tools/site/jb/sidebar-footer.md
+    primary_sidebar_footer: tools/site/sidebar-footer.md
   options:
     logo_text: The Lab Manual
-    style: tools/site/jb/style.css
-    # Keep URLs mirroring the file tree (/protocols/pcr/), like the MkDocs site.
+    style: tools/site/style.css
+    # Keep URLs mirroring the file tree (/protocols/pcr/) instead of flattening
+    # them (which would make the PCR chapter and protocol collide).
     folders: true

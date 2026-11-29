@@ -1,6 +1,12 @@
 # Building the site
 
-The Markdown files in this repo are the source of truth. This folder turns them into a static website (plain HTML, CSS, and JS) that any file host can serve. Nothing here changes the Markdown.
+The Markdown files in this repo are the source of truth. [Jupyter Book 2](https://jupyterbook.org) turns them into a static website (plain HTML, CSS, and JS) that is published at <https://labmanual.io>. Site settings and the table of contents live in [`myst.yml`](../../myst.yml) at the repository root; this folder holds the build script and the theme overrides.
+
+## Requirements
+
+- Python 3.9 or newer
+- [Node.js](https://nodejs.org), a current LTS release (`brew install node` on a Mac). Jupyter Book uses it to render pages.
+- Internet access on the first run, to install Jupyter Book and download the site theme.
 
 ## Build
 
@@ -10,31 +16,34 @@ From the repository root:
 python3 tools/site/build.py
 ```
 
-The first run creates a local `.venv/` and installs the pinned tools (needs Python 3.8+ and internet access). Output goes to `_site/`. Re-running is safe; it starts from a clean slate each time.
+The first run creates a local `.venv/` and installs the pinned Jupyter Book from `requirements.txt`. Output goes to `_build/html/`. Re-running is safe; it starts from a clean slate each time.
 
-To preview locally:
+The build stops with an error if:
+
+- Jupyter Book reports any warning, such as a `{term}` that is not in the glossary or a cross-reference that does not resolve, or
+- a page links to a page or image that does not exist.
+
+Fix the file and line named in the message, then rebuild.
+
+## Preview while you write
 
 ```
 python3 tools/site/build.py --serve
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:3000>. Pages reload as you save Markdown files. Stop the server with Ctrl+C. If a change to `myst.yml` or `style.css` doesn't show up, restart it.
 
-### For deployment: `--site-url`
+The preview server skips the build checks, so run a normal build before you open a pull request.
 
-```
-python3 tools/site/build.py --site-url https://example.org/labmanual/
-```
+## Deployment
 
-`--site-url` is optional. Without it, the output works at any URL or subfolder and pages load normally. With it, the site also gets instant page-to-page navigation (the menu and header stay in place) and a sitemap using that URL, and a `robots.txt` that points to the sitemap. Use it for the build you actually upload.
+Every push to `main` runs [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml), which runs the build above and publishes `_build/html/` to GitHub Pages. Nothing needs to be uploaded by hand.
 
-Upload the contents of `_site/` to your host. No server-side code or rewrite rules are needed.
+The site is built for `https://labmanual.io`. That address is written into the sitemap and `robots.txt`. If the address ever changes, pass `--site-url https://new.address` to `build.py` in the workflow.
 
 ## What gets published
 
-Only `README.md` (as the home page), `units/`, `protocols/`, and `media/`. Files such as `lab_manual.md`, `AGENTS.md`, `COMMENTS.md`, and `openspec/` are never copied.
-
-The build works on a copy in `_build/docs/` (git-ignored). In that copy it rewrites root-relative links such as `/media/x.png` and `/protocols/pcr.md` so they work at any base path. The build stops with an error if a link points at a page or image that does not exist.
+Only pages listed under `toc:` in `myst.yml`, plus the images they use. `index.md` is the home page; it pulls in `README.md`, so the GitHub landing page and the site's home page stay in sync. Notes and tooling (`lab_manual.md`, `CONTRIBUTING.md`, `tools/`, and so on) are listed under `exclude:` and never read.
 
 ## How the content is laid out
 
@@ -45,39 +54,90 @@ The guide reads like a textbook: **units** (such as Bacterial Cell Culture) are 
 - **Protocols stay flat.** One file per protocol, directly in `protocols/`, so each keeps a short, stable address like `/protocols/pcr/`.
 - **The glossary is one page**, `units/glossary.md`.
 - **Cross-cutting techniques** that several units rely on (aseptic technique, gels, DNA quantification, and so on) go in the `foundations` unit.
-- **Reading order comes from the `nav:` list** in `tools/site/mkdocs.yml`, not from filenames or heading numbers. Do not number headings by hand. Each page gets "Previous" and "Next" links in that order.
+- **Reading order comes from `toc:`** in `myst.yml`, not from filenames or heading numbers. Do not number headings by hand. Each page gets "Previous" and "Next" links in that order.
+
+A page's address comes from its path, with underscores turned into hyphens: `protocols/t4_ligase.md` becomes `/protocols/t4-ligase/`, and `units/cloning/index.md` becomes `/units/cloning/`.
 
 ## Add a page
 
 To add a chapter to an existing unit:
 
 1. Add the Markdown file inside the unit's directory, e.g. `units/cloning/gibson.md`.
-2. Add one line for it in `tools/site/mkdocs.yml`, under that unit, after its `index.md` line, in reading order.
-3. Add it under its unit in the table of contents in `README.md`.
+2. Add a `- file:` line for it in `myst.yml`, under that unit's `children:`, in reading order.
+3. Add it under its unit in the table of contents in `README.md`, and to that unit's card in `index.md`.
 4. Rebuild.
 
 To add a new unit:
 
 1. Create `units/<unit>/index.md`.
-2. In the `nav:` list, add a group for it under `Units`, with `index.md` as the first entry (this makes the unit name itself a link).
-3. Add one entry for it to the table of contents in `README.md`.
+2. In `myst.yml`, under `Units`, add `- file: units/<unit>/index.md` with a `children:` list for its chapters.
+3. Add it to the table of contents in `README.md` and add a card for it in `index.md`.
 4. Rebuild.
 
 To add a protocol:
 
 1. Add the Markdown file to `protocols/`.
-2. Add one line for it under `Protocols` in the `nav:` list.
+2. Add a `- file:` line for it under `Protocols` in `myst.yml`.
 3. Rebuild.
 
-A page's address comes from its path, e.g. `protocols/pcr.md` becomes `/protocols/pcr/`, and `units/cloning/index.md` becomes `/units/cloning/`.
+## Writing syntax
+
+Pages are [MyST Markdown](https://mystmd.org/guide): ordinary Markdown plus a few extras. These are the ones this manual uses.
+
+**Links to other pages** use the file path from the repository root:
+
+```
+See [Culturing *E. coli*](/units/bacteria/culture.md).
+```
+
+**Glossary terms.** Definitions live in `units/glossary.md`, inside a `:::{glossary}` block under each letter heading:
+
+```
+## B
+
+:::{glossary}
+Buffer
+: A solution that resists changes in pH.
+
+Bunsen burner
+: —
+:::
+```
+
+A term must have a definition; use `—` as a placeholder until it is written. Link to a term from any page with the `{term}` role. On the site, hovering the link shows the definition.
+
+```
+{term}`buffer`                       the link text matches the term
+{term}`Bunsen burners <Bunsen burner>`   different link text, then the term
+```
+
+**Figures** get a number and a caption when they have a `:label:`:
+
+```
+:::{figure} /media/pcr.png
+:label: fig-pcr
+:alt: Polymerase chain reaction
+
+Polymerase chain reaction
+:::
+```
+
+Refer to it elsewhere with `[](#fig-pcr)`, which becomes "Figure 1".
+
+**Math** goes between `$...$` (inline) or `$$...$$` (display), and is typeset when the site is built.
+
+**Asides** written as `>` blockquotes appear as a tinted note.
 
 ## What is in this folder
 
 | File | Purpose |
 | --- | --- |
-| `build.py` | The build command described above |
-| `mkdocs.yml` | Site settings and the menu (`nav:`) |
-| `requirements.txt` | Pinned versions of the tools |
-| `assets/javascripts/katex.js` | Typesets math on every page view |
+| `build.py` | The build and preview command described above |
+| `requirements.txt` | The pinned Jupyter Book version |
+| `style.css` | Theme overrides: colors (light and dark), fonts, asides, figures, cards |
+| `sidebar-footer.md` | The line at the bottom of the left sidebar |
 
-Math (`$...$` and `$$...$$`) is typeset with KaTeX loaded from a CDN, so viewing math needs an internet connection.
+## Upgrading
+
+- **Jupyter Book:** change the version in `requirements.txt`, rebuild, and click through the site. The build reinstalls it automatically when that file changes.
+- **The site theme** is pinned to a commit of [myst-templates/book-theme](https://github.com/myst-templates/book-theme) in `myst.yml` (`site: template:`), because the theme has no tagged releases. To upgrade, replace the commit hash with a newer one from that repo's `main` branch, rebuild, and check the pages, especially in dark mode, since `style.css` overrides the theme's colors.

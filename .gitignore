@@ -5,5 +5,4 @@ COMMENTS.md
 # Site build
 .venv/
 _build/
-_site/
 __pycache__/
