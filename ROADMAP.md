@@ -24,13 +24,12 @@ That is the target. Everything under "Not in the MVP" is deliberately deferred s
 - **The site has its own favicon,** from `tools/site/favicon.ico`.
 - **Shared links have a social card.** `media/social-card.png` is the site-wide `og:image`. Pages with a figure show that figure instead.
 - **All five figures have their own alt text,** instead of a copy of the caption. The captions are still open, below.
+- **Every page now has its own meta description.**
+- **The site works on a phone.**
 
 ## Phase 2 — reader quality of life
 
-- [ ] **Give every page its own meta description.** The frontmatter is in place, but every `description:` is still the placeholder sentence, which must not ship. Write one for each of the 21 pages besides the home page, whose description comes from `project.description` in [`myst.yml`](myst.yml). The two unpublished drafts in `units/cloning/` have the placeholder too: fill it in or remove it. To find what is left: `grep -rn "One sentence of prose" units protocols`. **Good first task.**
 - [ ] **Write fuller figure captions.** They are still short labels, and a textbook caption should let someone skim the figures alone and still learn something. While there, the alt text for the nuclease figure in [`units/cloning/restriction-ligation.md`](units/cloning/restriction-ligation.md) names the topic without saying what the diagram shows.
-- [ ] **Fix the NotI fragments in `media/restriction_enzymes.png`.** The cut line is right, but the two products below it have their top and bottom overhang lengths swapped: they show 3' overhangs, and NotI leaves 5' overhangs.
-- [ ] **Check the site on a phone.** The media comparison table in [`units/bacteria/culture.md`](units/bacteria/culture.md) and the protocol reaction tables are the likely places for horizontal overflow.
 
 ## Phase 3 — contributor infrastructure
 

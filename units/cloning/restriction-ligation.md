@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: An overview of restriction digests and ligation cloning.
 ---
 
 # Restriction/Ligation Cloning

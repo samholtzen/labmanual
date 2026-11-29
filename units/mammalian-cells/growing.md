@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: A guide on growing mammalian cells in culture.
 ---
 
 # Growing mammalian cells

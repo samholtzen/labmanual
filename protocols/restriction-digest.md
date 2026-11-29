@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: A protocol for setting up a generic restriction digest.
 ---
 
 # Restriction Digest

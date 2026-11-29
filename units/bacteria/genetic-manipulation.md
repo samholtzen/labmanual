@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: An article describing genetic manipulation of E. coli through heat shock and electroporation.
 ---
 
 

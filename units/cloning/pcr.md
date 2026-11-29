@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: An overview of the polymerase chain reaction.
 ---
 
 # Polymerase Chain Reaction (PCR)

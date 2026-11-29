@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: A glossary of common molecular biology terms used in this manual.
 ---
 
 # Glossary

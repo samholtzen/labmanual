@@ -1,5 +1,5 @@
 ---
-description: One sentence of prose, ~150 characters, written for someone reading a search result.
+description: A description of culturing E. coli in liquid and solid substrates.
 ---
 
 # Culturing *E. coli* in both liquid and solid substrates
