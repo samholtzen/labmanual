@@ -17,6 +17,29 @@ Adapted from "Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with 
 - Nuclease-free water
 - PCR tubes
 
+% ## Time
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: note any point where it can be paused and picked up later.
+%
+% - **Hands-on:**
+% - **Total:**
+% - **Stopping point:**
+
+% ## Safety
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: the enzymes and buffers listed in Materials, and anything that leaves on a separate waste stream.
+%
+% "None beyond standard lab PPE" is a legitimate answer. A pull request that
+% changes this section gets extra review regardless of size.
+
 ## Protocol
 1. Based on assembly complexity, determine reaction component volumes (Table 1)
 
@@ -35,3 +58,15 @@ Adapted from "Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with 
 5. Incubate at 37ºC for 15 minutes, then deactivate at 60ºC for 5 minutes.
 6. Chill on ice.
 7. Use 2 µl of the reaction to transform 50 µl of competent cells.
+
+% ## Expected result
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: what the transformation in the last step should yield, and what a low colony count points at.
+%
+% <What success looks like, concretely.>
+%
+% <The usual failure mode, and what it suggests.>

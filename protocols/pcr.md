@@ -12,6 +12,29 @@ description: A protocol for setting up a generic PCR.
 - 2X Q5 PCR Mix 
 - Nuclease-free water
 
+% ## Time
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: note any point where it can be paused and picked up later.
+%
+% - **Hands-on:**
+% - **Total:**
+% - **Stopping point:**
+
+% ## Safety
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: the Gel Green stain and the gel imaging system named under Verification, and how finished gels are disposed of.
+%
+% "None beyond standard lab PPE" is a legitimate answer. A pull request that
+% changes this section gets extra review regardless of size.
+
 ## Protocol
 
 ### Standard 25 µL Reaction
@@ -56,3 +79,16 @@ description: A protocol for setting up a generic PCR.
 4. Visualize on the gel imaging system.
 5. Confirm a single band of the expected size.
 
+% ## Expected result
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: the `### Verification` steps under Protocol already say how to check the result. Consider whether
+% they belong here instead, as an expected result rather than a procedure. Either way, the size of
+% the band a reader should be looking for is the piece that is missing.
+%
+% <What success looks like, concretely.>
+%
+% <The usual failure mode, and what it suggests.>

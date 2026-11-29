@@ -15,6 +15,29 @@ Adapted from NEB’s “High Efficiency Transformation Protocol” and “5 Minu
 - SOC
 - Plates
 
+% ## Time
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: note any point where it can be paused and picked up later.
+%
+% - **Hands-on:**
+% - **Total:**
+% - **Stopping point:**
+
+% ## Safety
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: the 42 °C heat block in step 4, the antibiotic in the selection plates, and how live *E. coli* is disposed of.
+%
+% "None beyond standard lab PPE" is a legitimate answer. A pull request that
+% changes this section gets extra review regardless of size.
+
 ## Protocol
 1. Thaw a tube of NEB 5-alpha Competent *E. coli* cells on ice until the last ice crystals disappear. Mix gently and carefully pipette 50 µl of cells into a transformation tube on ice.
 2. Add 1-5 µl containing 1 pg-100 ng of plasmid DNA to the cell mixture. Carefully flick the tube 4-5 times to mix cells and DNA. **Do not vortex.**
@@ -27,3 +50,15 @@ Adapted from NEB’s “High Efficiency Transformation Protocol” and “5 Minu
 9. Mix the cells thoroughly by flicking the tube and inverting.
 10. Spread 50µL of recovery mixture onto a selection plate and incubate at 37 ºC overnight. Alternatively, at 30ºC for 36 hours or room temperature over the weekend.
 11. Keep the rest of the recovery mixture in the fridge for plating if all did not go well.
+
+% ## Expected result
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: how many colonies to expect on the plate, and what a lawn or a bare plate each suggest.
+%
+% <What success looks like, concretely.>
+%
+% <The usual failure mode, and what it suggests.>

@@ -13,6 +13,29 @@ description: A protocol for setting up a DNA ligation with T4 ligase.
 - 10X T4 DNA ligase buffer
 - Nuclease-free water
 
+% ## Time
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: note any point where it can be paused and picked up later.
+%
+% - **Hands-on:**
+% - **Total:**
+% - **Stopping point:**
+
+% ## Safety
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: the enzymes and buffers listed in Materials.
+%
+% "None beyond standard lab PPE" is a legitimate answer. A pull request that
+% changes this section gets extra review regardless of size.
+
 ## Protocol
 
 1. Thaw the T4 DNA ligase and T4 buffer at room temperature. The buffer may have crystals floating when cold, but vortexing and warming will redissolve them. Do not vortex the T4 DNA ligase.
@@ -42,4 +65,14 @@ As a reference, a typical ligation reaction is shown below:
 | T4 DNA Ligase (400,000 u/ml) | 1 µL | 400 U |
 | **Total volume** | **20 µl**| | |
 
-
+% ## Expected result
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: what the vector-only control from step 3 should show. This is where that control pays off.
+%
+% <What success looks like, concretely.>
+%
+% <The usual failure mode, and what it suggests.>
