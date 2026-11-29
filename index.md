@@ -20,7 +20,7 @@ site:
 
 :::{card}
 
-A living, community-editable guide to help bioengineers and new scientists get started in the wet lab.
+A living, community-maintained guide to help bioengineers and new scientists get started in the wet lab.
 
 [Foundations](/units/foundations/index.md)
 [Glossary](/units/glossary.md)
