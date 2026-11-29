@@ -1,77 +1,180 @@
 /* Lab manual theme overrides for the Jupyter Book (MyST book-theme) site.
-   Colors: override the theme's --myst-color-* tokens; .dark is dark mode. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+   Colors: override the theme's --myst-color-* tokens; .dark is dark mode.
+
+   The palette is the 1970s ramp the social card already uses: ink 001219,
+   teal 005F73 and 0A9396, mint 94D2BD, sand E9D8A6, gold EE9B00, ochre
+   CA6702, rust BB3E03. One typeface, Archivo, everywhere — no serif.
+   tools/site/404.html carries its own copy of these colors and fonts. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap");
 
 :root {
-  --lab-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --lab-sans: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --lab-sans: Archivo, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --lab-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --myst-color-primary: #0f766e;
-  --myst-color-primary-hover: #115e59;
-  --myst-color-link: #0f766e;
-  --myst-color-link-hover: #0d9488;
-  --myst-color-link-underline: #5eead4;
-  --myst-color-active: #0f766e;
-  --myst-color-active-bg: #14b8a61f;
-  --myst-color-active-surface: #f0fdfa;
-  --myst-color-accent-text: #134e4a;
-  --myst-color-accent-surface: #f0fdfa;
-  --myst-color-accent-surface-text: #134e4a;
-  --myst-color-accent-surface-border: #99f6e4;
-  --myst-color-focus-ring: #14b8a6;
-  --myst-color-focus-outline: #99f6e4;
-  --myst-color-prose-body: #292524;
-  --myst-color-bg: #fffdf9;
-  --lab-quote-bg: #f0fdfa;
-  --lab-quote-border: #14b8a6;
+  /* The ramp, for the few rules that need a color by name rather than by
+     role. These do not change between modes; the roles below do. */
+  --lab-teal: #005f73;
+  --lab-teal-bright: #0a9396;
+  --lab-mint: #94d2bd;
+  --lab-sand: #e9d8a6;
+  --lab-gold: #ee9b00;
+  --lab-ochre: #ca6702;
+  --lab-rust: #bb3e03;
+
+  /* Roles that flip in dark mode. Every one must be restated under .dark. */
+  --lab-rule-strong: #001219;
+  /* Text on a solid primary fill: white on deep teal reads 7.3:1. */
+  --lab-button-text: #ffffff;
+  --lab-quote-bg: #faf4e4;
+  --lab-card-accent-bg: #faf4e4;
+  --lab-table-head-bg: #e9d8a6;
+  --lab-code-bg: #faf4e4;
+  /* One per unit card on the home page, in table-of-contents order. */
+  --lab-unit-1: #005f73;
+  --lab-unit-2: #0a9396;
+  --lab-unit-3: #ca6702;
+  --lab-unit-4: #ee9b00;
+
+  --myst-color-bg: #ffffff;
+  --myst-color-bg-secondary: #faf4e4;
+  --myst-color-surface: #faf4e4;
+  --myst-color-surface-hover: #f3ead3;
+  --myst-color-border: #e7e0d0;
+  --myst-color-border-strong: #d8d0bd;
+  --myst-color-text: #001219;
+  --myst-color-prose-body: #001219;
+  --myst-color-text-secondary: #42585e;
+  --myst-color-text-tertiary: #42585e;
+  --myst-color-code: #001219;
+  --myst-color-primary: #005f73;
+  --myst-color-primary-hover: #003e4d;
+  --myst-color-link: #005f73;
+  --myst-color-link-hover: #003e4d;
+  --myst-color-link-underline: #94d2bd;
+  --myst-color-active: #005f73;
+  --myst-color-active-bg: #005f731f;
+  --myst-color-active-surface: #e9d8a6;
+  --myst-color-accent-text: #ca6702;
+  --myst-color-accent-surface: #faf4e4;
+  --myst-color-accent-surface-text: #001219;
+  --myst-color-accent-surface-border: #e7e0d0;
+  --myst-color-focus-ring: #0a9396;
+  --myst-color-focus-outline: #94d2bd;
+  /* Admonitions. No page uses one yet; these are here so that the first
+     :::{note} or :::{caution} lands in the palette instead of the theme's. */
+  --myst-color-info: #005f73;
+  --myst-color-info-bg: #faf4e4;
+  --myst-color-info-text: #001219;
+  --myst-color-warning: #bb3e03;
+  --myst-color-warning-bg: #fbede4;
+  --myst-color-warning-text: #001219;
 }
 
-/* Every token set in :root must be restated here, or the light value wins. */
+/* Every token set in :root must be restated here, or the light value wins.
+   Deep teal and rust both go too dark on a near-black page, so each steps
+   one stop brighter rather than keeping its light-mode value. */
 .dark {
-  --myst-color-bg: #1c1917;
-  --myst-color-primary: #14b8a6;
-  --myst-color-primary-hover: #2dd4bf;
-  --myst-color-focus-outline: #0f766e;
-  --myst-color-link: #5eead4;
-  --myst-color-link-hover: #99f6e4;
-  --myst-color-link-underline: #0d9488;
-  --myst-color-active: #2dd4bf;
-  --myst-color-active-bg: #2dd4bf26;
-  --myst-color-active-surface: #134e4a66;
-  --myst-color-accent-text: #ccfbf1;
-  --myst-color-accent-surface: #134e4a4d;
-  --myst-color-accent-surface-text: #ccfbf1;
-  --myst-color-accent-surface-border: #0f766e;
-  --myst-color-focus-ring: #2dd4bf;
-  --myst-color-prose-body: #e7e5e4;
-  --lab-quote-bg: #134e4a40;
-  --lab-quote-border: #2dd4bf;
+  --lab-rule-strong: #e7e0cf;
+  /* Dark mode's brighter primary needs ink on top, not white: 5.1:1. */
+  --lab-button-text: #001219;
+  --lab-quote-bg: #0b3a44;
+  --lab-card-accent-bg: #0b3a44;
+  --lab-table-head-bg: #0b3a44;
+  --lab-code-bg: #06262e;
+  --lab-unit-1: #0a9396;
+  --lab-unit-2: #94d2bd;
+  --lab-unit-3: #ee9b00;
+  --lab-unit-4: #ee9b00;
+
+  --myst-color-bg: #001219;
+  --myst-color-bg-secondary: #06262e;
+  --myst-color-surface: #06262e;
+  --myst-color-surface-hover: #0b3a44;
+  --myst-color-border: #123b45;
+  --myst-color-border-strong: #1d5260;
+  --myst-color-text: #e7e0cf;
+  --myst-color-prose-body: #e7e0cf;
+  --myst-color-text-secondary: #9fb3b8;
+  --myst-color-text-tertiary: #9fb3b8;
+  --myst-color-code: #e7e0cf;
+  --myst-color-primary: #0a9396;
+  --myst-color-primary-hover: #94d2bd;
+  --myst-color-link: #94d2bd;
+  --myst-color-link-hover: #c5e7d9;
+  --myst-color-link-underline: #0a9396;
+  --myst-color-active: #94d2bd;
+  --myst-color-active-bg: #94d2bd26;
+  --myst-color-active-surface: #0b3a44;
+  --myst-color-accent-text: #ee9b00;
+  --myst-color-accent-surface: #0b3a44;
+  --myst-color-accent-surface-text: #e7e0cf;
+  --myst-color-accent-surface-border: #123b45;
+  --myst-color-focus-ring: #94d2bd;
+  --myst-color-focus-outline: #0a9396;
+  --myst-color-info: #0a9396;
+  --myst-color-info-bg: #06262e;
+  --myst-color-info-text: #e7e0cf;
+  --myst-color-warning: #e8773c;
+  --myst-color-warning-bg: #2e1a0e;
+  --myst-color-warning-text: #e7e0cf;
 }
 
-/* Typography: serif reading text, sans-serif headings and chrome. */
+/* Typography: one family, four weights, hierarchy from size and weight.
+   Reading text is 17px rather than 18px — a sans needs a little more air
+   per character to hold the same 68-character line. */
 body {
   font-family: var(--lab-sans);
 }
 article.content {
-  font-family: var(--lab-serif);
-  font-size: 1.125rem;
+  font-family: var(--lab-sans);
+  font-size: 1.0625rem;
   line-height: 1.7;
 }
-article.content :is(h1, h2, h3, h4, th, figcaption, .myst-grid, table) {
+article.content :is(h1, h2, h3, h4),
+.myst-fm-block-title {
   font-family: var(--lab-sans);
 }
-article.content :is(h1) {
+article.content :is(h1),
+.myst-fm-block-title {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+article.content :is(h2) {
+  letter-spacing: -0.02em;
+}
+article.content :is(h3) {
+  letter-spacing: -0.01em;
+}
+/* Bold in prose is semibold; 700 is reserved for headings. */
+article.content strong {
+  font-weight: 600;
+}
+.myst-home-link {
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-/* Author's asides (plain > blockquotes): a tinted callout, not italic. */
+/* Links. They darken on hover rather than brighten: a lighter teal cannot
+   hold 4.5:1 on white. Glossary terms take a dotted underline so a reader
+   can tell a definition from a detour before clicking. */
+article.content a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+article.content a.hover-link[href*="#term-"] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+}
+
+/* Author's asides (plain > blockquotes): sand with a gold rule, not italic. */
 article.content :is(blockquote) {
   font-style: normal;
   font-weight: 400;
   background: var(--lab-quote-bg);
-  border-left: 4px solid var(--lab-quote-border);
-  border-radius: 0 0.5rem 0.5rem 0;
-  padding: 0.75rem 1.25rem;
+  border-left: 5px solid var(--lab-gold);
+  border-radius: 0 0.875rem 0.875rem 0;
+  padding: 0.875rem 1.5rem;
   color: inherit;
 }
 article.content blockquote :is(p, em) {
@@ -85,21 +188,187 @@ article.content :is(blockquote p:last-of-type)::after {
   content: none;
 }
 
-/* Figures: centered, with a quiet sans-serif caption. */
+/* Figures: centered, with a quiet caption. */
 article.content figure img {
   margin-left: auto;
   margin-right: auto;
 }
 article.content figcaption {
-  font-size: 0.9rem;
-  color: var(--myst-color-text-secondary, #57534e);
+  font-size: 0.875rem;
+  color: var(--myst-color-text-secondary, #42585e);
 }
 
-/* Home-page unit cards: lift on hover. */
-article.content .myst-grid > * {
+/* Tables line their numbers up; reagents and settings read as mono. */
+article.content table {
+  font-variant-numeric: tabular-nums;
+}
+article.content thead th {
+  background: var(--lab-table-head-bg);
+}
+article.content :not(pre) > code {
+  font-family: var(--lab-mono);
+  background: var(--lab-code-bg);
+  border: 1px solid var(--myst-color-border);
+  border-radius: 0.375rem;
+  padding: 0.05em 0.35em;
+}
+
+/* Home-page unit cards: softer corners, a lift on hover, and a short bar
+   in the unit's color above the title. The bars are assigned by position,
+   so they follow the card order in index.md. */
+article.content .myst-card {
+  border-radius: 1.125rem;
+}
+article.content .myst-grid:not(.lab-hero):not(.lab-banner) > * {
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
-article.content .myst-grid > *:hover {
+article.content .myst-grid:not(.lab-hero):not(.lab-banner) > *:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  box-shadow: 0 8px 22px rgb(0 18 25 / 0.1);
+}
+article.content .myst-grid:not(.lab-hero) > .myst-card .myst-card-title::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--lab-unit-bar, var(--lab-teal));
+  margin-bottom: 0.75rem;
+}
+article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(1) {
+  --lab-unit-bar: var(--lab-unit-1);
+}
+article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(2) {
+  --lab-unit-bar: var(--lab-unit-2);
+}
+article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(3) {
+  --lab-unit-bar: var(--lab-unit-3);
+}
+/* Foundations: the unit the others lean on, so it sits on sand. */
+article.content .myst-grid:not(.lab-hero) > .myst-card:nth-child(4) {
+  --lab-unit-bar: var(--lab-unit-4);
+  background: var(--lab-card-accent-bg);
+}
+
+/* Home page only: the hero and the "under construction" notice. Both are
+   written in index.md and are deliberately absent from README.md, so the
+   GitHub landing page does not carry them.
+
+   Both are {grid}s, and their children are selected by position rather
+   than by name. MyST parses a :class: on a {card} but this theme never
+   renders it to the DOM, so a class only survives on the {grid} itself —
+   which is also why the notice is wrapped in a one-column grid. If the
+   order of the hero's two cards changes in index.md, swap the
+   :first-child and :last-child rules below to match. */
+article.content .lab-hero {
+  align-items: center;
+  margin-top: 0.5rem;
+}
+article.content .lab-hero > .myst-card,
+article.content .lab-banner > .myst-card {
+  box-shadow: none;
+}
+article.content .lab-hero > .myst-card {
+  border: 0;
+  background: transparent;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+article.content .lab-hero .myst-card-body {
+  padding: 0;
+}
+article.content .lab-hero > .myst-card:first-child p:first-child {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  color: var(--myst-color-text-secondary);
+  margin-top: 0;
+  max-width: 26em;
+}
+/* The two links under the lead read as pill buttons: the first solid. */
+article.content .lab-hero > .myst-card:first-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.375rem;
+  margin: 0 0.5rem 0.5rem 0;
+  border: 1px solid var(--myst-color-border);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--lab-card-accent-bg);
+  color: var(--myst-color-text);
+}
+article.content .lab-hero > .myst-card:first-child a:first-of-type {
+  background: var(--myst-color-primary);
+  border-color: var(--myst-color-primary);
+  color: var(--lab-button-text);
+}
+article.content .lab-hero > .myst-card:first-child a:hover {
+  border-color: var(--myst-color-primary-hover);
+}
+article.content .lab-hero > .myst-card:last-child img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--myst-color-border);
+  border-radius: 1.125rem;
+}
+/* The notice carries a gold pill. Its words are drawn by CSS rather than
+   written in index.md, so the sentence below stays exactly as written. */
+article.content .lab-banner > .myst-card {
+  background: var(--lab-quote-bg);
+  border: 1px solid var(--myst-color-border);
+  border-radius: 1.125rem;
+}
+article.content .lab-banner .myst-card-body::before {
+  content: "Under construction";
+  display: inline-block;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: var(--lab-gold);
+  color: #001219;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+article.content .lab-banner strong {
+  font-weight: 600;
+}
+
+/* Chrome. A five-color stripe sits under the masthead, drawn as a
+   background image so the header's sticky positioning is left alone. */
+.myst-top-nav {
+  background-image: linear-gradient(
+    to right,
+    var(--lab-teal) 0 38%,
+    var(--lab-teal-bright) 38% 54%,
+    var(--lab-gold) 54% 77%,
+    var(--lab-ochre) 77% 92%,
+    var(--lab-rust) 92% 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 5px;
+  background-position: bottom left;
+}
+.myst-toc-item {
+  border-radius: 999px;
+}
+.myst-toc-item-exact {
+  background: var(--myst-color-active-surface);
+  font-weight: 600;
+}
+.myst-search-bar {
+  border-radius: 999px;
+}
+.myst-footer-link-prev,
+.myst-footer-link-next {
+  border-radius: 1rem;
+  box-shadow: none;
+}
+/* The rule above Previous/Next is the one heavy line on a page. */
+.myst-footer-links {
+  border-top: 2px solid var(--lab-rule-strong);
+  padding-top: 1.75rem;
 }
