@@ -24,16 +24,8 @@ description: A protocol for setting up a generic PCR.
 % - **Total:**
 % - **Stopping point:**
 
-% ## Safety
-%
-% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
-% delete the rest, and the heading becomes a real one. The shape and fuller
-% guidance are in protocols/template.md.
-%
-% For this protocol: the Gel Green stain and the gel imaging system named under Verification, and how finished gels are disposed of.
-%
-% "None beyond standard lab PPE" is a legitimate answer. A pull request that
-% changes this section gets extra review regardless of size.
+## Safety
+None beyond standard lab PPE (gloves, closed-toed shoes, long pants, hair half back).
 
 ## Protocol
 

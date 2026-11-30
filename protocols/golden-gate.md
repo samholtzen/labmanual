@@ -29,16 +29,9 @@ Adapted from "Golden Gate Assembly Protocol for NEBridge Ligase Master Mix with 
 % - **Total:**
 % - **Stopping point:**
 
-% ## Safety
-%
-% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
-% delete the rest, and the heading becomes a real one. The shape and fuller
-% guidance are in protocols/template.md.
-%
-% For this protocol: the enzymes and buffers listed in Materials, and anything that leaves on a separate waste stream.
-%
-% "None beyond standard lab PPE" is a legitimate answer. A pull request that
-% changes this section gets extra review regardless of size.
+## Safety
+
+None beyond standard lab PPE (gloves, closed-toed shoes, long pants, hair half back).
 
 ## Protocol
 1. Based on assembly complexity, determine reaction component volumes (Table 1)

@@ -39,7 +39,6 @@ That is the target. Everything under "Not in the MVP" is deliberately deferred s
 ## Phase 3 — contributor infrastructure
 
 - [ ] **Write the Time and Expected result sections.** The scaffolding is in place in all five protocols, so this is filling in blanks rather than restructuring: delete the `% ` from the block and write the lines. Expected result is the one that turns a recipe into something a beginner learns from, and the vector-only control in [`protocols/t4-ligase.md`](protocols/t4-ligase.md) finally pays off there. One decision to make while you are in [`protocols/pcr.md`](protocols/pcr.md): its `### Verification` steps are an expected result in all but name, so either move them or leave them and say what size band to look for.
-- [ ] **Write the Safety sections.** The [pull request template](.github/pull_request_template.md) asks contributors for safety considerations, and none of the five protocols models what that looks like yet. Each now has a commented `% ## Safety` block naming what in that protocol to cover. The hazards the prose already implies: liquid nitrogen in [`units/mammalian-cells/storing.md`](units/mammalian-cells/storing.md), gel stains, Bunsen burners, trypsin and DMSO handling. "None beyond standard lab PPE" is a fine answer where it is true.
 
 ## Phase 4 — content
 

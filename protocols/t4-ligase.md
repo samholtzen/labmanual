@@ -25,16 +25,9 @@ description: A protocol for setting up a DNA ligation with T4 ligase.
 % - **Total:**
 % - **Stopping point:**
 
-% ## Safety
-%
-% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
-% delete the rest, and the heading becomes a real one. The shape and fuller
-% guidance are in protocols/template.md.
-%
-% For this protocol: the enzymes and buffers listed in Materials.
-%
-% "None beyond standard lab PPE" is a legitimate answer. A pull request that
-% changes this section gets extra review regardless of size.
+## Safety
+
+None beyond standard lab PPE (gloves, closed-toed shoes, long pants, hair half back).
 
 ## Protocol
 
