@@ -27,17 +27,18 @@ That is the target. Everything under "Not in the MVP" is deliberately deferred s
 - **Every page now has its own meta description.**
 - **The site works on a phone.**
 - **Wrote fuller figure captions.** 
-
-## Phase 2 — reader quality of life
+- **The five protocols share one skeleton.** All of them now open with `## Materials` and `## Protocol`; no heading skips a level, `protocols/pcr.md` has lost its stray horizontal rule, and the scrambled ordered lists in [`protocols/golden-gate.md`](protocols/golden-gate.md) and [`protocols/t4-ligase.md`](protocols/t4-ligase.md) count up properly in the source.
+- **The Manual can be cited.** [`CITATION.cff`](CITATION.cff) gives GitHub's "Cite this repository" button an APA and BibTeX entry. It carries no `version:` or `date-released:`, because there are no tagged releases yet.
+- **`AGENTS.md` is linked from `CONTRIBUTING.md`,** from the AI statement and from the development-environment section.
+- **The credits page writes itself.** [`credits.md`](credits.md) lists everyone in the git history, including anyone named in a `Co-authored-by:` trailer, which is how to credit a person who sent text for a maintainer to commit. [`tools/site/credits.py`](tools/site/credits.py) regenerates it on every build, [`.mailmap`](.mailmap) merges one person's several addresses, and the workflows now check out the full history so the list is complete. Only the name and GitHub profile are published, never an email.
+- **The contributor guide is a page on the site,** at [`/contribute/`](https://labmanual.io/contribute/), so a reader does not have to leave for GitHub to find it. [`contribute.md`](contribute.md) includes [`CONTRIBUTING.md`](CONTRIBUTING.md) rather than copying it, the same way `index.md` includes `README.md`, so there is still one file to edit. `CONTRIBUTING.md` is now rendered twice, so its relative links to files the site does not publish became absolute `github.com` URLs; `AGENTS.md` records that rule.
+- **The restriction digest has its incubation time.** Step 6 of [`protocols/restriction-digest.md`](protocols/restriction-digest.md) now gives a duration as well as a temperature, with a note that it varies by enzyme.
+- **There is a protocol template.** [`protocols/template.md`](protocols/template.md) is the skeleton a new protocol is copied from: all five sections in order, with guidance in `%` comments on what belongs in each. It is excluded from the site, so it is never published.
+- **The five protocols are scaffolded for the sections they still need.** Time, Safety, and Expected result are present in each as `%` comment blocks marked `TODO`, with a prompt pointing at what in that protocol the section should cover. They are commented rather than left as empty headings, so no page advertises its own emptiness.
 
 ## Phase 3 — contributor infrastructure
 
-- [ ] **Settle on one protocol template and apply it to all five.** Heading levels disagree today: two protocols open with `### Components` (an `h3` directly under the title, skipping `h2`), three with `## Materials`, and [`protocols/pcr.md`](protocols/pcr.md) has a stray horizontal rule. Suggested shape: Materials, Time, Safety, Protocol, Expected result.
-- [ ] **Add safety notes to the protocols.** The [pull request template](.github/pull_request_template.md) asks contributors for safety considerations, but none of the five existing protocols model what that looks like, and the text already implies real hazards: liquid nitrogen in [`units/mammalian-cells/storing.md`](units/mammalian-cells/storing.md), gel stains, Bunsen burners, trypsin and DMSO handling.
-- [ ] **Add the missing incubation time** in step 5 of [`protocols/restriction-digest.md`](protocols/restriction-digest.md), which gives a temperature but no duration.
-- [ ] **Add a credits page.** [`CONTRIBUTING.md`](CONTRIBUTING.md) promises that contributors are credited for their changes, and that promise has nowhere to live yet.
-- [ ] **Add a `CITATION.cff`,** so the Manual can be cited properly.
-- [ ] **Link `AGENTS.md` from `CONTRIBUTING.md`,** now that it is contributor-facing.
+- [ ] **Write the Time and Expected result sections.** The scaffolding is in place in all five protocols, so this is filling in blanks rather than restructuring: delete the `% ` from the block and write the lines. Expected result is the one that turns a recipe into something a beginner learns from, and the vector-only control in [`protocols/t4-ligase.md`](protocols/t4-ligase.md) finally pays off there. One decision to make while you are in [`protocols/pcr.md`](protocols/pcr.md): its `### Verification` steps are an expected result in all but name, so either move them or leave them and say what size band to look for.
 
 ## Phase 4 — content
 

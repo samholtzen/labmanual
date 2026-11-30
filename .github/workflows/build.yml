@@ -22,7 +22,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # fetch-depth: 0 gives the full history. tools/site/credits.py builds the
+      # contributor list from it; the default shallow fetch of one commit would
+      # leave the list to whoever made the newest commit.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

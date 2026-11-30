@@ -8,12 +8,14 @@ Usage (from anywhere):
 
 What it does:
     1. Makes sure a project-local virtualenv has the pinned Jupyter Book.
-    2. Runs `jupyter-book build --html --strict` on myst.yml at the repo root,
+    2. Regenerates the contributor list on credits.md from the git history
+       (tools/site/credits.py), so the page keeps itself current.
+    3. Runs `jupyter-book build --html --strict` on myst.yml at the repo root,
        and fails on any warning (Jupyter Book itself exits 0 on many).
-    3. Adds the not-found page (tools/site/404.html) and a forwarding page at
+    4. Adds the not-found page (tools/site/404.html) and a forwarding page at
        each address in REDIRECTS, then fails if any page links to a site path
        that does not exist.
-    4. Writes the site's public address into the sitemap, robots.txt, and
+    5. Writes the site's public address into the sitemap, robots.txt, and
        page data. (The theme prerenders pages at a placeholder host,
        http://pre.render, and has no setting for the real one.)
 
@@ -231,6 +233,19 @@ def set_site_url(site_url):
     return changed
 
 
+def update_credits():
+    """Rewrite the contributor list on credits.md from the git history.
+
+    Runs before the build so the published page is current, and before the
+    preview server too, so what you see locally is what ships. The script
+    leaves the file alone in a shallow clone, where the history is truncated.
+    """
+    script = HERE / "credits.py"
+    result = subprocess.run([sys.executable, str(script), "--quiet"], cwd=ROOT)
+    if result.returncode != 0:
+        fail("%s failed (see output above)." % script.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
@@ -251,6 +266,8 @@ def main():
     site_url = normalize_site_url(args.site_url)
     jb = ensure_venv(args.venv)
     check_node()
+
+    update_credits()
 
     if args.serve:
         print("Starting preview server (Ctrl+C to stop)", flush=True)

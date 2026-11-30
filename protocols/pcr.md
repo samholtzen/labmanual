@@ -5,14 +5,27 @@ description: A protocol for setting up a generic PCR.
 
 # Generic PCR Protocol
 
----
-
 ## Materials
 - Template DNA
 - Forward primer (10 µM working stock)
 - Reverse primer (10 µM working stock)
 - 2X Q5 PCR Mix 
 - Nuclease-free water
+
+% ## Time
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: note any point where it can be paused and picked up later.
+%
+% - **Hands-on:**
+% - **Total:**
+% - **Stopping point:**
+
+## Safety
+None beyond standard lab PPE (gloves, closed-toed shoes, long pants, hair half back).
 
 ## Protocol
 
@@ -58,3 +71,16 @@ description: A protocol for setting up a generic PCR.
 4. Visualize on the gel imaging system.
 5. Confirm a single band of the expected size.
 
+% ## Expected result
+%
+% TODO. To fill a section in, delete the `% ` from the lines you want to keep,
+% delete the rest, and the heading becomes a real one. The shape and fuller
+% guidance are in protocols/template.md.
+%
+% For this protocol: the `### Verification` steps under Protocol already say how to check the result. Consider whether
+% they belong here instead, as an expected result rather than a procedure. Either way, the size of
+% the band a reader should be looking for is the piece that is missing.
+%
+% <What success looks like, concretely.>
+%
+% <The usual failure mode, and what it suggests.>

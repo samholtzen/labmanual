@@ -4,11 +4,11 @@ Since science is constantly evolving, and new approaches are constantly being de
 
 ## AI statement
 
-I use Claude for scaffolding the website builds and for proofreading, but none of the prose in the Manual is AI generated. That means that I (or any contributor) write the text that the users actually read: the units, the protocols, and the glossary. The build tooling and the documentation that goes with it (`tools/`, `.github/`, and `AGENTS.md`) are scaffolding, and I do write those with Claude's help. If you are interested in contributing, I ask that you refrain from using AI agents to generate text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
+I use Claude for scaffolding the website builds and for proofreading, but none of the prose in the Manual is AI generated. That means that I (or any contributor) write the text that the users actually read: the units, the protocols, and the glossary. The build tooling and the documentation that goes with it (`tools/`, `.github/`, and [`AGENTS.md`](https://github.com/samholtzen/labmanual/blob/main/AGENTS.md)) are scaffolding, and I do write those with Claude's help. If you are interested in contributing, I ask that you refrain from using AI agents to generate text that is published to this repository. Proofreading of text is fine, but make sure that you are the person doing the typing.
 
 ## Ways to contribute
 
-There are so many ways that you can contribute to the Manual! Whether you write an entire unit or you find a typo, **YOU ARE CONTRIBUTING**! We will credit you with any changes you make to the Manual. A few are below:
+There are so many ways that you can contribute to the Manual! Whether you write an entire unit or you find a typo, **YOU ARE CONTRIBUTING**! We will credit you with any changes you make to the Manual, on the [credits page](https://labmanual.io/credits/). It is built from the repository's commit history, so you are added to it when your pull request is merged, with nothing for you to fill in. If you sent text for a maintainer to commit on your behalf, ask them to add a `Co-authored-by:` line to the commit and you will be listed the same way. A few are below:
 
 1. **Writing:** If you are an expert in a particular area and you find a gap in the content of the course, we would love to have you write a chapter or create a new unit.
 2. **Technical review:** someone who is not necessarily interested in writing chapters or units can instead review new PRs, exiting prose, and other aspects of the content! This is such a helpful role, since we all know how hard it is to find good reviewers in science.
@@ -55,7 +55,7 @@ We use a pull request (PR)/review/merge workflow of publishing new changes to Th
 
 ## PRs for small edits
 
-Did you find a typo? Is there a problem with one of the steps that you can fix with a couple of line edits? Open a PR! Changing one line of a Markdown file is a tiny change in the grand scheme of things. Feel free to fork and branch without opening an issue first. When you're satisfied with it, go through the [PR template](.github/pull_request_template.md) and fill in all of the fields. This step shouldn't take long since your edits should be small. If you find that it's taking a long time to fill in, consider widening the scope of the edit and open an issue instead.
+Did you find a typo? Is there a problem with one of the steps that you can fix with a couple of line edits? Open a PR! Changing one line of a Markdown file is a tiny change in the grand scheme of things. Feel free to fork and branch without opening an issue first. When you're satisfied with it, go through the [PR template](https://github.com/samholtzen/labmanual/blob/main/.github/pull_request_template.md) and fill in all of the fields. This step shouldn't take long since your edits should be small. If you find that it's taking a long time to fill in, consider widening the scope of the edit and open an issue instead.
 
 ## Issues for large work
 
@@ -110,7 +110,9 @@ The first run installs everything it needs, so it takes a minute. The build stop
 python3 tools/site/build.py --serve
 ```
 
-This serves the site at `localhost:3000` and reloads pages as you save. Open that in your browser and click around! See [`tools/site/README.md`](tools/site/README.md) for more, including how to add pages and how to link glossary terms.
+This serves the site at `localhost:3000` and reloads pages as you save. Open that in your browser and click around! See [`tools/site/README.md`](https://github.com/samholtzen/labmanual/blob/main/tools/site/README.md) for more, including how to add pages and how to link glossary terms.
+
+[`AGENTS.md`](https://github.com/samholtzen/labmanual/blob/main/AGENTS.md) is the companion reference: it lists the repository layout, the naming and structure conventions, and the checks that have to pass before a pull request. Read it before a change that adds a page or moves one.
 
 #### Commit your changes
 

@@ -24,8 +24,12 @@ project:
     - contributing-notes.md
     - github-features.md
     - workflow-notes.md
-    - CONTRIBUTING.md
+    - CITATION.cff
+    # CONTRIBUTING.md is not listed here. It is not a page of its own, but
+    # contribute.md includes it, and an excluded file cannot be included.
     - ROADMAP.md
+    # The skeleton a new protocol is copied from, not a protocol itself.
+    - protocols/template.md
     # Drafts: present in the repository, not yet published. When one is
     # ready to be read, delete its line here and add it to toc: above.
     - units/cloning/dna.md
@@ -67,6 +71,8 @@ project:
         - file: protocols/golden-gate.md
         - file: protocols/chemical-transformation-of-e-coli.md
     - file: units/glossary.md
+    - file: contribute.md
+    - file: credits.md
 site:
   # The book theme has no tagged releases, so it is pinned to a commit of
   # https://github.com/myst-templates/book-theme. To upgrade, replace the hash
