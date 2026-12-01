@@ -25,7 +25,7 @@ There are as many media formulations as there are mammalian cells, but by far th
 - {term}`Vitamins`
   - Choline, pantothenic acid, folic acid, niacinamide, pyridoxine, riboflavin, thiamine, inositol
 - {term}`Inorganic salts`
-  - Sodium, magnesium, calcium, iron, chloride, bicarbonate, phosphate
+  - Sodium, magnesium, calcium, iron, chloride, bicarbonate, phosphate, sulfate, potassium
 - {term}`Glucose`
 - {term}`A pH indicator <pH indicator>` (typically phenol red) {cite:p}`Berthois_1986`
 
