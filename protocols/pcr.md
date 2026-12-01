@@ -2,14 +2,13 @@
 description: A protocol for setting up a generic PCR.
 ---
 
-
 # Generic PCR Protocol
 
 ## Materials
 - Template DNA
 - Forward primer (10 µM working stock)
 - Reverse primer (10 µM working stock)
-- 2X Q5 PCR Mix 
+- 2X Q5 PCR Mix {cite:p}`Potapov_2017`
 - Nuclease-free water
 
 % ## Time
@@ -52,21 +51,21 @@ None beyond standard lab PPE (gloves, closed-toed shoes, long pants, hair half b
 
 | Step | Temperature | Time | Cycles |
 |---|---|---|---|
-| Initial denaturation | 95 °C | 3 min | 1 |
-| Denaturation | 95 °C | 30 sec |  |
+| Initial denaturation | 98 °C | 3 min | 1 |
+| Denaturation | 98 °C | 30 sec |  |
 | Annealing | 55–65 °C* | 30 sec | 25–35 |
-| Extension | 72 °C | 1 min/kb |  |
+| Extension | 72 °C | 20 s/kb |  |
 | Final extension | 72 °C | 5–10 min | 1 |
 | Hold | 4 °C | ∞ | — |
 
-*Since Q5 has a higher salt concentration and a higher binding temperature than *Taq* polymerase, use an online calculator to determine the melting temperature of your primers and adjust accordingly. [This one](https://tmcalculator.neb.com/#!/main) on NEB's website is my favorite.
+\*Since Q5 has a higher salt concentration and a higher binding temperature than *Taq* polymerase, use an online calculator to determine the melting temperature of your primers and adjust accordingly. [This one](https://tmcalculator.neb.com/#!/main) on NEB's website is my favorite {cite:p}`SantaLucia_1998,Owczarzy_2004`.
 
 ### Verification
 
-1. Prepare a **1–2% agarose gel** in 1× TAE buffer with Gel Green stain (10,000X stock).
+1. Prepare a **1–2% agarose gel** in 1× TAE buffer with Gel Green stain (10,000X stock) {cite:p}`Aaij_1972`.
 2. Load 5–10 µL of PCR product alongside a DNA ladder of appropriate size range.
-    - We use the 1kb plus ladder from NEB, which has a size range of 100 - 10,000 bases
-    - Depending on your yield, you might need to load much less than 5 µl.
+    - We use the 1kb plus ladder from NEB, which has a size range of 100–10,000 bases
+    - Depending on your yield, you might need to load much less than 5 µL.
 3. Run gel at 100 V for 60 minutes.
 4. Visualize on the gel imaging system.
 5. Confirm a single band of the expected size.

@@ -74,7 +74,7 @@ Death phase
 : The final phase of a growth curve, where cells have become overcrowded and poisoned by waste products and begin to die.
 
 DH5α
-: A strain of *E. coli* that has three mutations: recA1 deletion to inhibit genomic insertion, endA1, which reduces transformation efficiency, and a lacZ∆M15 mutation, which allows for blue/white colony screening
+: A strain of *E. coli* that has three mutations: one in *recA1* to inhibit genomic insertion, one in *endA1*, which increases plasmid isolation efficiency, and a *lacZ*∆M15 mutation, which allows for blue/white colony screening
 
 Disinfectant
 : A chemical that destroys or inactivates microorganisms.

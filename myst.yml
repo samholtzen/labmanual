@@ -12,6 +12,9 @@ project:
   # No "Edit this page" button; changes go through Issues and pull requests.
   edit_url: null
   thumbnail: media/social-card.png
+  # Citation sources. Cite an entry on a page with {cite:p}`Key` or {cite:t}`Key`.
+  bibliography:
+    - references.bib
   numbering:
     figure: true
   # Only files listed under toc: become pages. Exclusions keep the build from
@@ -24,6 +27,7 @@ project:
     - contributing-notes.md
     - github-features.md
     - workflow-notes.md
+    - citation-notes.md
     - CITATION.cff
     # CONTRIBUTING.md is not listed here. It is not a page of its own, but
     # contribute.md includes it, and an excluded file cannot be included.
