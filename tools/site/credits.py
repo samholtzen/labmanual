@@ -14,12 +14,17 @@ Who gets listed:
       someone who wrote text that a maintainer committed for them (see the
       "Send me text" option in CONTRIBUTING.md).
 
-Identities are merged through .mailmap at the repository root, so one person
-who has committed under several addresses is listed once. Bots and tools are
-dropped by EXCLUDED_EMAILS / EXCLUDED_NAME_PARTS below.
+People are told apart by name. If one person has committed under several
+names, or their commits carry no GitHub address, tools/site/credits-names.txt
+merges the names and supplies the GitHub username. That file holds names and
+usernames only. There is deliberately no .mailmap: it would have to list
+private email addresses in a public repository. Bots and tools are dropped by
+EXCLUDED_EMAILS / EXCLUDED_NAME_PARTS below.
 
 Only the name and, where it can be derived, the GitHub profile is published.
-Email addresses are never written to the page.
+Email addresses are never written to the page, and none are stored in the
+repository by this script. (Git itself records the author email of every
+commit, which is outside this script's control.)
 
 The list is sorted alphabetically by surname, deliberately: ordering by commit
 count would rank a person who writes one careful chapter below someone who
@@ -35,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 PAGE = ROOT / "credits.md"
+NAMES = HERE / "credits-names.txt"
 
 # MyST treats a line beginning with "%" as a comment, so these markers do not
 # appear on the built page. Everything between them is overwritten; text above
@@ -76,11 +82,44 @@ def is_shallow():
     return git("rev-parse", "--is-shallow-repository").stdout.strip() == "true"
 
 
+def load_names():
+    """Read credits-names.txt into ({alias: canonical name}, {name: handle}).
+
+    Aliases and names are lower-cased for matching. Returns two empty dicts if
+    the file does not exist.
+    """
+    aliases, handles = {}, {}
+    if not NAMES.is_file():
+        return aliases, handles
+    for number, line in enumerate(NAMES.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        fields = [f.strip() for f in line.split("|")]
+        if len(fields) != 3 or not fields[0]:
+            raise SystemExit(
+                "credits.py: %s line %d should be "
+                "'Name | other names | GitHub username'." % (NAMES.name, number)
+            )
+        name, others, handle = fields
+        if "@" in line:
+            raise SystemExit(
+                "credits.py: %s line %d contains an '@'. Do not put email "
+                "addresses in this file; it is public." % (NAMES.name, number)
+            )
+        for other in [o.strip() for o in others.split(",") if o.strip()]:
+            aliases[other.lower()] = name
+        if handle:
+            handles[name.lower()] = handle
+    return aliases, handles
+
+
 def collect():
     """Return {name: github username or None} for everyone in the history."""
+    aliases, known_handles = load_names()
     # A unit separator between fields and a record separator between commits,
     # so that a multi-line commit body cannot be mistaken for a new record.
-    log = git("log", "--use-mailmap", "--pretty=format:%aN%x1f%aE%x1f%B%x1e")
+    log = git("log", "--pretty=format:%an%x1f%ae%x1f%B%x1e")
     if log.returncode != 0:
         raise SystemExit("credits.py: could not read the git history:\n" + log.stderr)
 
@@ -92,8 +131,9 @@ def collect():
             return
         if any(part in name.lower() for part in EXCLUDED_NAME_PARTS):
             return
+        name = aliases.get(name.lower(), name)
         match = GITHUB_NOREPLY.match(email)
-        handle = match.group(1) if match else None
+        handle = known_handles.get(name.lower()) or (match.group(1) if match else None)
         # Keep a handle already found for this person if this commit has none.
         people[name] = handle or people.get(name)
 
