@@ -1,0 +1,21 @@
+# Names for the credits page. Read by tools/site/credits.py.
+#
+# The credits page is built from the git history, which records a name and an
+# email for every commit. This file is for the cases where that is not enough:
+# one person who has committed under several names, or a person whose commits
+# carry no GitHub address, so the page cannot tell who they are on GitHub.
+#
+# Keep email addresses OUT of this file, and out of any other file in the
+# repository. It is public. Everything here is a name or a GitHub username.
+#
+# Each line is three fields separated by "|":
+#
+#   Name as it should appear | other names they commit under, comma-separated | GitHub username
+#
+# The last two fields can be left empty. Blank lines and lines starting with
+# "#" are ignored. Names are matched ignoring upper and lower case.
+#
+# A person who commits with their GitHub "noreply" address
+# (<id>+<user>@users.noreply.github.com) is linked to their profile
+# automatically and needs no line here unless they also use another name.
+Sam Holtzen | samholtzen | samholtzen
